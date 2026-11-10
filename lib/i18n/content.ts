@@ -23,7 +23,13 @@ const PROJECTS_DE: Record<string, ProjectDe> = {
     category: "Web + Sicherheit",
     tagline: "Geheimnisse, die nach dem Lesen verbrennen.",
     description: "Zero-Knowledge-Austausch von Geheimnissen. Inhalte werden im Browser mit AES-GCM verschlüsselt, der Schlüssel verlässt nie das URL-Fragment, und der Geheimtext wird nach einmaligem Lesen oder per Timer zerstört. Der Server sieht nie Klartext.",
-    highlights: ["Clientseitige Verschlüsselung mit der Web Crypto API", "Einmal-Links mit Ablauf und Abruflimit", "Rate Limiting und manipulationssicheres Audit-Log", "Laravel-API mit Next.js-Frontend"],
+    highlights: ["Clientseitige Verschlüsselung mit der Web Crypto API", "Einmal-Links mit Ablauf, Abruflimit und optionaler Passphrase", "Rate Limiting und manipulationssicheres SHA-256-Audit-Log", "Lauffähige Express-Demo plus Laravel-11-Backend mit Tests"],
+  },
+  huci: {
+    category: "Mobil",
+    tagline: "Eine mobile App, veröffentlicht in einem echten App-Store.",
+    description: "HUCI ist eine mobile App von ChanceFlip, veröffentlicht auf Cafe Bazaar. Hossein leitete das App-Team, das sie gebaut und veröffentlicht hat.",
+    highlights: ["Veröffentlicht auf Cafe Bazaar", "Leitung des App-Teams als App Team Lead", "Mit Flutter gegen eine REST-API gebaut"],
   },
   promptshield: {
     category: "KI + Sicherheit",
@@ -101,7 +107,7 @@ const EXPERIMENTS_DE: Record<string, Pick<Experiment, "question" | "approach">> 
   wavesense: { question: "Raumpräsenz-Erkennung mit einem Fünf-Dollar-WLAN-Chip?", approach: "ESP32-CSI-Erfassung, Kantenerkennungs-Merkmale und ein winziges CNN, gestreamt an ein Live-Dashboard im Browser." },
 };
 
-const TAGS_DE: Record<string, string> = { Security: "Sicherheit", "Time series": "Zeitreihen", "Signal processing": "Signalverarbeitung", Transformers: "Transformer", "Wi-Fi CSI": "WLAN-CSI" };
+const TAGS_DE: Record<string, string> = { Security: "Sicherheit", Mobile: "Mobil", "Time series": "Zeitreihen", "Signal processing": "Signalverarbeitung", Transformers: "Transformer", "Wi-Fi CSI": "WLAN-CSI" };
 
 const mapProject = (p: Project, locale: Locale): Project => {
   if (locale === "en") return p;
