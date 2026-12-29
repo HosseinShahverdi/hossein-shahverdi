@@ -1,24 +1,21 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useTransform } from "framer-motion";
 import { useI18n } from "@/lib/i18n";
 import { profile } from "@/lib/data";
 import NeonSign from "./Neon";
-import Robot from "./Robot";
-import { usePointer } from "./motion";
+import Crew from "./Crew";
+import { useCurtain, usePointer } from "./motion";
 import { Out } from "./ui";
 
 export default function Hero() {
   const { t } = useI18n();
-  const reduce = useReducedMotion();
   const { x, y } = usePointer();
-  const { scrollY } = useScroll();
-  // the wall behind the robot moves less than the robot, and both sink a little as you scroll away
-  const signX = useTransform(x, [-1, 1], [16, -16]);
+  const signX = useTransform(x, [-1, 1], [14, -14]);
   const signY = useTransform(y, [-1, 1], [8, -8]);
-  const sink = useTransform(scrollY, [0, 800], [0, reduce ? 0 : 110]);
+  const hero = useCurtain();
   return (
-    <section id="top" className="grain relative overflow-hidden pt-16">
+    <section ref={hero} className="grain curtain overflow-hidden pt-16">
       {/* spotlight from the upper left, violet haze on the right */}
       <div aria-hidden className="absolute inset-0 bg-[radial-gradient(60%_80%_at_78%_30%,rgb(74_36_140/0.55),transparent_70%),linear-gradient(118deg,rgb(var(--blue)/0.20),transparent_38%)]" />
       <div className="container-x relative grid items-end gap-x-10 pt-14 sm:pt-20 lg:grid-cols-[1.15fr_1fr]">
@@ -43,14 +40,14 @@ export default function Hero() {
             <Out href={profile.links.linkedin}>{t.contact.links.linkedin}</Out>
           </div>
         </div>
-        <motion.div style={{ y: sink }} className="relative mx-auto h-[330px] w-full max-w-[460px] sm:h-[440px] lg:h-[560px] lg:max-w-none">
-          <motion.div style={{ x: signX, y: signY }} className="absolute left-[-8%] top-[4%] w-[116%] sm:left-[-14%] sm:w-[128%] lg:left-[-4%] lg:w-[114%]">
+        <div className="relative -mx-2 h-[272px] sm:mx-0 sm:h-[440px] lg:-ml-12 lg:-mr-[clamp(0px,calc(50vw-560px),70px)] lg:h-[560px]">
+          <motion.div style={{ x: signX, y: signY }} className="absolute left-[14%] top-[4%] w-[72%] sm:left-[16%] sm:w-[68%] lg:left-[10%] lg:w-[82%]">
             <NeonSign id="hero" />
           </motion.div>
-          <div className="absolute inset-x-0 bottom-0 top-[4%] flex justify-center">
-            <Robot x={x} y={y} label={t.hero.robot} className="h-full w-auto" />
+          <div className="relative h-full">
+            <Crew />
           </div>
-        </motion.div>
+        </div>
       </div>
       <div className="relative border-t border-line/60 bg-night/60">
         <dl className="container-x grid gap-x-10 gap-y-5 py-7 sm:grid-cols-3">

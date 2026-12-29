@@ -11,7 +11,14 @@ export const en = {
     status: "I am applying for PhD positions in efficient and trustworthy AI.",
     research: "See my research",
     software: "See my software",
-    robot: "A robot that follows your pointer. Press it to make its light pulse.",
+  },
+  crew: {
+    hint: "Drag them, throw them, poke them.",
+    pip: "I'm Pip. I can feel how your phone moves.",
+    wave: "I'm Wave. I see people move in Wi-Fi signals.",
+    iris: "I'm Iris. I study eye scans from hospitals I have never seen.",
+    nori: "I'm Nori. I turn one brain scan into another.",
+    sat: "I'm Sat. I always look the wrong way. Did you notice?",
   },
   facts: [
     { value: "8 publications", label: "4 as first author" },
@@ -75,7 +82,14 @@ export const de: Dict = {
     status: "Ich bewerbe mich auf Promotionsstellen in effizienter und vertrauenswürdiger KI.",
     research: "Zur Forschung",
     software: "Zur Software",
-    robot: "Ein Roboter, der dem Mauszeiger folgt. Beim Anklicken pulsiert sein Licht.",
+  },
+  crew: {
+    hint: "Ziehen, werfen, anstupsen: alles erlaubt.",
+    pip: "Ich bin Pip. Ich spüre, wie sich dein Handy bewegt.",
+    wave: "Ich bin Wave. Ich sehe Bewegung in WLAN-Signalen.",
+    iris: "Ich bin Iris. Ich untersuche Augen-Scans aus Kliniken, die ich nie gesehen habe.",
+    nori: "Ich bin Nori. Ich mache aus einem Hirn-Scan einen anderen.",
+    sat: "Ich bin Sat. Ich schaue immer in die falsche Richtung. Schon bemerkt?",
   },
   facts: [
     { value: "8 Publikationen", label: "4 davon als Erstautor" },

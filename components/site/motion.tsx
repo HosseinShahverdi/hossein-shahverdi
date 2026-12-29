@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 
 const useBrowserLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
-/** Pointer position in the window as two smoothed values, -1..1. On touch screens it looks around by itself. */
+/** Pointer position in the window as two smoothed values, -1..1. */
 export function usePointer() {
   const reduce = useReducedMotion();
   const x = useMotionValue(0);
@@ -14,18 +14,7 @@ export function usePointer() {
   const spring = { stiffness: 80, damping: 18, mass: 0.6 };
   useEffect(() => {
     if (reduce) return;
-    if (window.matchMedia("(hover: none)").matches) {
-      const looks = [[-0.5, 0.1], [0.4, -0.2], [0, 0], [0.55, 0.25], [-0.2, -0.1], [0, 0]];
-      let i = 0;
-      const timer = window.setInterval(() => {
-        const [lx, ly] = looks[i++ % looks.length];
-        x.set(lx);
-        y.set(ly);
-      }, 2200);
-      return () => window.clearInterval(timer);
-    }
     const move = (e: PointerEvent) => {
-      // the robot stands at about 73% of the width and 45% of the height
       x.set(Math.max(-1, Math.min(1, (e.clientX / window.innerWidth - 0.73) * 1.7)));
       y.set(Math.max(-1, Math.min(1, (e.clientY / window.innerHeight - 0.45) * 2)));
     };
@@ -33,6 +22,34 @@ export function usePointer() {
     return () => window.removeEventListener("pointermove", move);
   }, [reduce, x, y]);
   return { x: useSpring(x, spring), y: useSpring(y, spring) };
+}
+
+/**
+ * The hero stays put while the rest of the page slides up over it like a sheet, dimming it a little.
+ * A hero taller than the window first scrolls to its end, so nothing in it is ever covered unread.
+ */
+export function useCurtain() {
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const fit = () => el.style.setProperty("--stick", `${Math.min(0, window.innerHeight - el.offsetHeight)}px`);
+    const dim = () => {
+      const covered = window.scrollY - Math.max(0, el.offsetHeight - window.innerHeight);
+      el.style.setProperty("--dim", Math.min(0.75, Math.max(0, covered / window.innerHeight)).toFixed(3));
+    };
+    const size = new ResizeObserver(fit);
+    size.observe(el);
+    window.addEventListener("resize", fit);
+    window.addEventListener("scroll", dim, { passive: true });
+    dim();
+    return () => {
+      size.disconnect();
+      window.removeEventListener("resize", fit);
+      window.removeEventListener("scroll", dim);
+    };
+  }, []);
+  return ref;
 }
 
 /**

@@ -7,6 +7,8 @@ import { aiSkills, engineeringSkills, profile, publications, type OngoingProject
 import { cn } from "@/lib/utils";
 import Figure from "./Figure";
 import NeonSign from "./Neon";
+import Peek from "./Peek";
+import type { SpriteName } from "./Sprite";
 import { Lean, Reveal, Spot } from "./motion";
 import { Out, Section } from "./ui";
 
@@ -14,12 +16,16 @@ const H3 = "hyphens-auto break-words font-display text-2xl font-bold text-white"
 
 /* ---------------------------------------------------------- research */
 
+/** Which character looks over which card. */
+const HOST: Record<string, SpriteName> = { "lite-transformer": "pip", "csi-har": "wave", "dual-cyclegan": "nori", "reliable-uncertainty": "iris", "consistent-faults": "sat" };
+
 function Study({ p }: { p: Project }) {
   const { t } = useI18n();
   return (
     <article>
       {p.figure && (
         <Spot className="rounded-lg">
+          {HOST[p.id] && <Peek name={HOST[p.id]} className="right-6" />}
           <Figure name={p.figure} />
         </Spot>
       )}
@@ -38,7 +44,7 @@ export function Research() {
   const { t, content } = useI18n();
   return (
     <Section id="research" title={t.research.title} description={t.research.description}>
-      <div className="mt-12 grid gap-x-10 gap-y-14 md:grid-cols-2">{content.researchProjects.map((p, i) => (
+      <div className="mt-20 grid gap-x-10 gap-y-24 md:grid-cols-2">{content.researchProjects.map((p, i) => (
           <Reveal key={p.id} delay={(i % 2) * 110}>
             <Study p={p} />
           </Reveal>
@@ -109,9 +115,10 @@ export function Ongoing() {
   const { t, content } = useI18n();
   return (
     <Section id="ongoing" title={t.ongoing.title}>
-      <div className="mt-10 grid items-start gap-8 lg:grid-cols-2">{content.ongoingProjects.map((p, i) => (
+      <div className="mt-20 grid items-start gap-x-8 gap-y-20 lg:grid-cols-2">{content.ongoingProjects.map((p, i) => (
           <Reveal key={p.id} delay={i * 110}>
             <Spot className="rounded-lg">
+              {HOST[p.id] && <Peek name={HOST[p.id]} className="right-8" />}
               <OngoingCard p={p} />
             </Spot>
           </Reveal>
