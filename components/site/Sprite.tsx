@@ -6,7 +6,9 @@ import { cn } from "@/lib/utils";
  * The face is chosen by `data-mood` and the eyes follow --gx / --gy, both set on a parent (see .sprite in globals.css).
  */
 export const CREW = ["pip", "wave", "iris", "nori", "sat"] as const;
-export type SpriteName = (typeof CREW)[number];
+export type CrewName = (typeof CREW)[number];
+/** Letty the envelope lives in the contact section. */
+export type SpriteName = CrewName | "letty";
 
 const INK = "#1a1440";
 
@@ -184,14 +186,37 @@ function Sat({ g }: { g: string }) {
   );
 }
 
+/** Contact: an open envelope. Its letter shows a tick when Letty agrees. */
+function Letty({ g }: { g: string }) {
+  return (
+    <>
+      <path d="M-40 -18L-6 -46Q0 -50 6 -46L40 -18Z" fill="#e58a4e" stroke={INK} strokeWidth="3.4" strokeLinejoin="round" />
+      <g className="letter">
+        <rect x={-27} y={-44} width={54} height={46} rx={4} fill="#fff" stroke={INK} strokeWidth="3.4" />
+        <path className="letter-heart" d="M0 -24C-12 -31 -7 -40 0 -34C7 -40 12 -31 0 -24Z" fill="#f0409a" />
+        <path className="letter-tick" d="M-11 -32L-3 -24L12 -39" fill="none" stroke="#1fa971" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" pathLength={1} />
+      </g>
+      <Feet fill="#e58a4e" y={43} />
+      <g fill="none" stroke={INK} strokeLinecap="round">
+        <g className="arm arm-left"><path d="M-40 14L-54 20" strokeWidth="11" /><path d="M-40 14L-54 20" stroke="#ffc48a" strokeWidth="5" /></g>
+        <g className="arm arm-right"><path d="M40 12L54 -2" strokeWidth="11" /><path d="M40 12L54 -2" stroke="#ffc48a" strokeWidth="5" /></g>
+      </g>
+      <path d="M-42 -14Q-42 -20 -36 -19L0 -5L36 -19Q42 -20 42 -14V32Q42 42 32 42H-32Q-42 42 -42 32Z" fill={`url(#${g})`} stroke={INK} strokeWidth="3.4" strokeLinejoin="round" />
+      <path d="M-38 38L-22 24M38 38L22 24" stroke="#dd8a4c" strokeWidth="2.6" strokeLinecap="round" />
+      <g className="nod-face"><Face y={13} dx={16} /></g>
+    </>
+  );
+}
+
 const SKIN: Record<SpriteName, [string, string]> = {
   pip: ["#8fdcff", "#2b9be6"],
   wave: ["#b6a6ff", "#6d55e8"],
   iris: ["#ffffff", "#ffd0e2"],
   nori: ["#ffabd0", "#f0589c"],
   sat: ["#f4f7ff", "#aebde8"],
+  letty: ["#fff1d8", "#ffb877"],
 };
-const DRAW = { pip: Pip, wave: Wave, iris: Iris, nori: Nori, sat: Sat };
+const DRAW = { pip: Pip, wave: Wave, iris: Iris, nori: Nori, sat: Sat, letty: Letty };
 
 /** `id` keeps the gradient unique when a character appears more than once on the page. */
 export default function Sprite({ name, id, className }: { name: SpriteName; id: string; className?: string }) {

@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useI18n } from "@/lib/i18n";
-import Sprite, { CREW, type SpriteName } from "./Sprite";
+import Sprite, { CREW, type CrewName } from "./Sprite";
 
 /** Where each one stands (share of the stage width) and how big it is (radius when the stage is 600px wide). */
-const START: Record<SpriteName, { x: number; r: number }> = {
+const START: Record<CrewName, { x: number; r: number }> = {
   pip: { x: 0.1, r: 49 },
   wave: { x: 0.29, r: 55 },
   iris: { x: 0.5, r: 60 },
@@ -18,7 +18,7 @@ const FEET = 0.89;
 
 type Mood = "ok" | "happy" | "held" | "ouch" | "dizzy" | "grumpy" | "sleep";
 type Body = {
-  name: SpriteName;
+  name: CrewName;
   el: HTMLElement;
   x: number; y: number; vx: number; vy: number;
   /** tilt and its speed */
@@ -42,16 +42,16 @@ export default function Crew() {
   const { t } = useI18n();
   const stage = useRef<HTMLDivElement>(null);
   const bubble = useRef<HTMLDivElement>(null);
-  const poke = useRef<(name: SpriteName) => void>(() => {});
-  const speaking = useRef<SpriteName | null>(null);
-  const [says, setSays] = useState<SpriteName | null>(null);
+  const poke = useRef<(name: CrewName) => void>(() => {});
+  const speaking = useRef<CrewName | null>(null);
+  const [says, setSays] = useState<CrewName | null>(null);
   const [met, setMet] = useState(false);
 
   useEffect(() => {
     const el = stage.current;
     if (!el) return;
     let quiet = 0;
-    const speak = (name: SpriteName) => {
+    const speak = (name: CrewName) => {
       speaking.current = name;
       setSays(name);
       setMet(true);
