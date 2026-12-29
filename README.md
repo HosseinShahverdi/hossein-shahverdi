@@ -1,43 +1,28 @@
-# Hossein Shahverdi — portfolio
+# Hossein Shahverdi, personal site
 
-Two worlds, one site: **Engineering** (`/engineering`) and **Research** (`/research`), entered from a split-screen index (`/`). Worlds switch through a full-screen curtain transition.
+One page in English and German: research, publications, software, experience and contact.
 
-**Stack:** Next.js 15 (App Router), TypeScript, Tailwind CSS, Framer Motion. Fonts are self-hosted (Geist, Syne, Instrument Serif), so builds work offline.
-
-## Run it
+**Stack:** Next.js 15 (static export), TypeScript, Tailwind CSS, Framer Motion for the robot. Fonts (Geist, Syne) are self-hosted.
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000
-npm run build && npm start
+npm run dev      # http://localhost:3000
+npm run build    # writes the static site to out/
 ```
 
-Deploy: push to GitHub and import the repo on Vercel (zero config).
+Vercel builds and publishes the `main` branch automatically.
 
 ## Edit content
 
-Everything lives in **`lib/data.ts`**: profile, links, projects, publications, experiments, timelines, skills.
+| To change | Edit |
+| --- | --- |
+| Projects, publications, experience, tools, links | `lib/data.ts` |
+| German versions of projects and experience | `lib/i18n/content.ts` |
+| Headings, buttons and short texts, in both languages | `lib/i18n/dict.ts` |
+| Colours | the variables at the top of `app/globals.css` |
 
-- Replace the `TODO` links (GitHub, LinkedIn, Google Scholar).
-- Project `status` drives the badge: `Shipped`, `Building`, `Concept`, `Published`, `Preprint`, `Planned`.
-- Links set to `"#"` are hidden and replaced with a "coming soon" note, so no dead buttons ship.
-- `featured: true` makes a card span two columns.
-- `art` picks the generated cover: `radar`, `hex`, `nodes`, `orbit`, `wave`, `grid`.
+- **Ongoing projects and research interests:** `ongoingProjects` and `interestDetails` in `lib/data.ts`. Add the German text under the same `id` in `lib/i18n/content.ts`.
+- **Research:** `figure` picks a study's sketch from `components/site/Figure.tsx`.
+- **Software:** a project with a `demo` or `github` link is shown as finished work. Without one, it goes in the "In progress and ideas" list. Add an `image` from `public/images` to show it large.
 
-## Where things live
-
-```
-app/                      routes: index, /engineering, /research
-components/core/          curtain transition, intro loader, cursor, magnetic, tilt, reveal
-components/layout/        world shell, adaptive nav, footer, section headings
-components/showcase/      project cards + shared-element modal, timeline, cover art
-components/engineering/   hero + terminal, toolkit, contact
-components/research/      neural canvas, hero, publications, flip-card lab, methods
-components/gateway/       split-screen index
-```
-
-World colours are CSS variables in `app/globals.css` (`[data-world="research"]` etc.), so every component re-themes automatically.
-
-## Accessibility and performance
-
-Reduced-motion users get no loader, cursor, curtain or canvas animation. Custom cursor is mouse-only. Keyboard focus rings everywhere, Escape closes dialogs and the mobile menu, and the neural canvas pauses when the tab is hidden. All pages are statically prerendered.
+Sections are in `components/site/`. Motion helpers are in `components/site/motion.tsx`, with their styles at the bottom of `app/globals.css`. Visitors who ask for reduced motion get none of it, and the page is complete without JavaScript.

@@ -1,5 +1,6 @@
 "use client";
 
+import { flushSync } from "react-dom";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { DEFAULT_LOCALE, STORAGE_KEY, isLocale, type Locale } from "./config";
 import { de, en, type Dict } from "./dict";
@@ -29,7 +30,10 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
   }, [locale]);
 
   const setLocale = useCallback((l: Locale) => {
-    setLocaleState(l);
+    // Cross-fade between languages where the browser can; elsewhere it simply switches.
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (document.startViewTransition && !calm) document.startViewTransition(() => flushSync(() => setLocaleState(l)));
+    else setLocaleState(l);
     try {
       localStorage.setItem(STORAGE_KEY, l);
     } catch {
