@@ -22,7 +22,11 @@ export default function Nav() {
     const target = OLD_IDS[location.hash.slice(1)];
     if (target) location.replace(`#${target}`);
     const seen = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActive(e.target.id);
+          else if (e.target.id === LINKS[0] && e.boundingClientRect.top > 0) setActive(""); // back at the hero
+        }),
       { rootMargin: "-35% 0px -60% 0px" },
     );
     document.querySelectorAll("section[id]").forEach((s) => seen.observe(s));

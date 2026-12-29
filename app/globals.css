@@ -102,11 +102,78 @@ body {
 }
 @keyframes charge { to { stroke-dashoffset: -194; } }
 
-/* Robot */
-.robot-float { animation: robot-float 5.5s ease-in-out infinite; }
-@keyframes robot-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-.robot-blink { transform-box: fill-box; transform-origin: center; animation: robot-blink 6.5s 3s infinite; }
-@keyframes robot-blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.05); } }
+/* The crew (components/site/Sprite.tsx). data-mood on a parent picks the face. */
+.sprite [class^="m-"] { display: none; }
+[data-mood="ok"] .m-open, [data-mood="ok"] .m-smile,
+[data-mood="happy"] .m-happy, [data-mood="happy"] .m-wide,
+[data-mood="held"] .m-open, [data-mood="held"] .m-round,
+[data-mood="ouch"] .m-ouch, [data-mood="ouch"] .m-round,
+[data-mood="dizzy"] .m-dizzy, [data-mood="dizzy"] .m-wobble,
+[data-mood="grumpy"] .m-open, [data-mood="grumpy"] .m-grumpy, [data-mood="grumpy"] .m-frown,
+[data-mood="sleep"] .m-sleep { display: inline; }
+.gaze { transform: translate(calc(var(--gx, 0) * 3px), calc(var(--gy, 0) * 3.4px)); transition: transform 0.12s ease-out; }
+.gaze-big { transform: translate(calc(var(--gx, 0) * 11px), calc(var(--gy, 0) * 10px)); }
+.sprite-blink, .sprite-spin, .sprite-antenna, .flap { transform-box: fill-box; transform-origin: center; }
+.sprite-blink { animation: sprite-blink 5.2s var(--blink, 0s) infinite; }
+@keyframes sprite-blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.06); } }
+.sprite-spin { animation: sprite-spin 0.9s linear infinite; }
+@keyframes sprite-spin { to { transform: rotate(360deg); } }
+.sprite-antenna { transform-origin: 30% 100%; animation: sway 1.9s ease-in-out infinite alternate; }
+@keyframes sway { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+.bar { animation: bar 1.8s infinite; }
+.bar-b { animation-delay: 0.2s; }
+.bar-c { animation-delay: 0.4s; }
+@keyframes bar { 0%, 55%, 100% { opacity: 1; } 75% { opacity: 0.25; } }
+.lamp { animation: lamp 1.4s steps(1) infinite; }
+@keyframes lamp { 50% { fill: #6a4a5c; } }
+[data-mood="held"] .kick { animation: kick 0.24s ease-in-out infinite alternate; }
+[data-mood="held"] .kick-b { animation-direction: alternate-reverse; }
+@keyframes kick { from { transform: translateY(-4px); } to { transform: translateY(4px); } }
+.flap { transform-origin: 100% 50%; }
+.flap-b { transform-origin: 0 50%; }
+[data-mood="held"] .flap { animation: flap 0.16s ease-in-out infinite alternate; }
+@keyframes flap { from { transform: rotate(-12deg); } to { transform: rotate(12deg); } }
+[data-mood="held"] .flap-b { animation-direction: alternate-reverse; }
+.zzz { animation: zzz 2.6s ease-in-out infinite; }
+@keyframes zzz { 0%, 100% { opacity: 0.2; transform: translateY(5px); } 50% { opacity: 1; transform: translateY(-3px); } }
+
+.crew { cursor: grab; will-change: transform; border-radius: 45%; }
+.crew[data-mood="held"] { cursor: grabbing; }
+.bubble { position: absolute; left: 0; top: 0; z-index: 4; width: max-content; max-width: min(15rem, 82%); padding: 0.6rem 0.85rem; border-radius: 14px; background: rgb(var(--text)); color: rgb(var(--night)); font-size: 15px; font-weight: 500; line-height: 1.35; pointer-events: none; opacity: 0; transition: opacity 0.2s; }
+.bubble::after { content: ""; position: absolute; left: clamp(16px, var(--tail, 50%), calc(100% - 16px)); top: 100%; margin: -6px 0 0 -7px; width: 14px; height: 14px; rotate: 45deg; border-radius: 0 0 4px; background: inherit; }
+.bubble[data-open] { opacity: 1; }
+.crew-hint { position: absolute; left: 0; right: 0; top: -0.25rem; text-align: center; font-size: 15px; color: rgb(var(--muted)); transition: opacity 0.6s; pointer-events: none; }
+.crew-hint[data-met] { opacity: 0; }
+
+/* Letty in the contact section: waves while waiting, nods and shows a tick when someone is about to write */
+.letty { cursor: pointer; }
+.letter, .arm, .nod-face { transform-box: fill-box; }
+.letter { transform: translateY(8px); transition: transform 0.45s cubic-bezier(0.3, 1.7, 0.5, 1); }
+.letter-heart { transition: opacity 0.2s; }
+.letter-tick { stroke-dasharray: 1 2; stroke-dashoffset: 1.1; opacity: 0; transition: stroke-dashoffset 0.4s 0.15s, opacity 0.1s 0.1s; }
+[data-yes] .letter { transform: translateY(-9px); }
+[data-yes] .letter-heart { opacity: 0; }
+[data-yes] .letter-tick { stroke-dashoffset: 0; opacity: 1; }
+.arm-right { transform-origin: 0 100%; animation: wave-hand 0.55s ease-in-out infinite alternate; }
+.arm-left { transform-origin: 100% 0; transition: transform 0.35s cubic-bezier(0.3, 1.7, 0.5, 1); }
+[data-yes] .arm-left { transform: rotate(62deg); }
+@keyframes wave-hand { from { transform: rotate(-14deg); } to { transform: rotate(20deg); } }
+[data-yes].letty .sprite { transform-origin: 50% 92%; animation: nod-body 0.5s ease-in-out 3; }
+@keyframes nod-body { 0%, 100% { transform: none; } 45% { transform: scale(1.05, 0.92); } }
+[data-yes] .nod-face { animation: nod-face 0.5s ease-in-out 3; }
+@keyframes nod-face { 0%, 100% { transform: none; } 45% { transform: translateY(4px); } }
+.bubble-still { position: relative; margin: 0 auto 1.1rem; max-width: 15rem; text-align: center; opacity: 1; animation: pop 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); }
+@keyframes pop { from { opacity: 0; transform: translateY(8px) scale(0.9); } }
+
+/* A character looking over the top edge of a card */
+.peek { position: absolute; bottom: 100%; width: 96px; height: 67px; overflow: hidden; pointer-events: none; }
+.peek .sprite { transition: transform 0.75s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--delay, 0ms) + 650ms); }
+[data-reveal="wait"] .peek .sprite { transform: translateY(105%); }
+
+/* The page slides over the hero like a sheet */
+.curtain { position: sticky; top: var(--stick, 0px); z-index: 0; background: rgb(var(--night)); }
+.curtain::before { content: ""; position: absolute; inset: 0; z-index: 20; pointer-events: none; background: rgb(var(--night)); opacity: var(--dim, 0); }
+.sheet { position: relative; z-index: 1; border-radius: 28px 28px 0 0; background: rgb(var(--night)); box-shadow: 0 -6px 28px rgb(0 0 0 / 0.35); overflow: clip; }
 
 /* The name rises out of its own line */
 .rise { overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; }
@@ -160,4 +227,5 @@ details[open]::details-content { height: auto; opacity: 1; }
     transition: none !important;
   }
   .neon-charge { display: none; }
+  .curtain { position: relative; }
 }

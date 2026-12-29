@@ -262,8 +262,8 @@ export const engineeringTimeline: TimelineItem[] = [
     period: "2023 – 2024",
     title: "Research intern",
     org: "Biomedical and Neuroscience Research Laboratory",
-    text: "Maintained and calibrated CT and MRI equipment, and built EEG collection and analysis pipelines for Alzheimer's diagnosis.",
-    tags: ["EEG", "Signal processing", "Python"],
+    text: "Collected EEG and fMRI data for motor and control studies.",
+    tags: ["EEG", "fMRI"],
   },
   {
     period: "2020 – 2023",
@@ -353,14 +353,14 @@ export const researchProjects: Project[] = [
     title: "Lightweight Transformer for HAR",
     tagline: "Activity recognition that fits on a phone.",
     description:
-      "A parameter-efficient Transformer for on-device inference on streaming smartphone IMU data, benchmarked against CNN and LSTM baselines on public and self-collected datasets. M.Sc. thesis, graded 20/20, presented at IHIET-FS 2025 in London.",
+      "A parameter-efficient Transformer for on-device inference on streaming smartphone IMU data, benchmarked against CNN and LSTM baselines on public and self-collected datasets. Presented at IHIET-FS 2025 in London.",
     highlights: [
       "Designed for on-device, streaming inference",
       "Benchmarked against CNN and LSTM baselines",
       "Evaluated on public and self-collected datasets",
     ],
     tags: ["PyTorch", "Transformers", "Time series", "Edge AI"],
-    category: "Thesis",
+    category: "Activity recognition",
     status: "Published",
     year: "2023 – 2025",
   },
@@ -552,13 +552,13 @@ export const aiSkills: {
 
 export const education: TimelineItem[] = [
   {
-    period: "2020 – 2023",
+    period: "2019 – 2023",
     title: "M.Sc. in Telecommunications Engineering",
     org: "Shahid Beheshti University",
-    text: "Thesis graded 20/20, third-highest GPA in the cohort. Admitted after ranking 312 of more than 50,000 in the national entrance exam.",
+    text: "Thesis on recognising activities from phone motion sensors, with a stacked denoising autoencoder and SHAP feature selection, graded 20/20. Third-highest GPA in the cohort. Admitted after ranking 312 of more than 50,000 in the national entrance exam.",
   },
   {
-    period: "2014 – 2019",
+    period: "2016 – 2020",
     title: "B.Sc. in Electrical Engineering",
     org: "Sahand University of Technology",
     text: "Final project on object tracking with particle filters. Top 4% of more than 500,000 in the national entrance exam.",

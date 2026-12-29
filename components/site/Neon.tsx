@@ -7,7 +7,8 @@ export const SIGNAL =
 /** The signal as a pink neon tube, with a charge of light running along it. `id` keeps the filters unique per page. */
 export default function NeonSign({ id, className }: { id: string; className?: string }) {
   return (
-    <svg viewBox="0 0 600 440" aria-hidden className={cn("neon overflow-visible", className)}>
+    <div aria-hidden className={cn("neon relative", className)}>
+      <svg viewBox="0 0 600 440" className="overflow-visible">
       <defs>
         <filter id={`${id}-wide`} x="-20%" y="-30%" width="140%" height="160%">
           <feGaussianBlur stdDeviation="22" />
@@ -21,8 +22,11 @@ export default function NeonSign({ id, className }: { id: string; className?: st
         <path d={SIGNAL} strokeWidth="11" opacity=".85" filter={`url(#${id}-near)`} />
         <path d={SIGNAL} strokeWidth="6" />
         <path d={SIGNAL} strokeWidth="2" stroke="#ffd9ec" />
-        <path d={SIGNAL} pathLength={100} strokeWidth="7" stroke="#fff" className="neon-charge" />
       </g>
     </svg>
+      <svg viewBox="0 0 600 440" className="absolute inset-0 overflow-visible will-change-transform">
+        <path d={SIGNAL} pathLength={100} fill="none" strokeWidth="7" stroke="#fff" strokeLinecap="round" strokeLinejoin="round" className="neon-charge" />
+      </svg>
+    </div>
   );
 }

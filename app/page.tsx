@@ -8,13 +8,15 @@ export default function Home() {
       <Nav />
       <main id="main">
         <Hero />
-        <Research />
-        <Interests />
-        <Ongoing />
-        <Papers />
-        <Software />
-        <Experience />
-        <Contact />
+        <div className="sheet">
+          <Research />
+          <Interests />
+          <Ongoing />
+          <Papers />
+          <Software />
+          <Experience />
+          <Contact />
+        </div>
       </main>
     </>
   );

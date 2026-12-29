@@ -2,7 +2,7 @@
 
 One page in English and German: research, publications, software, experience and contact.
 
-**Stack:** Next.js 15 (static export), TypeScript, Tailwind CSS, Framer Motion for the robot. Fonts (Geist, Syne) are self-hosted.
+**Stack:** Next.js 15 (static export), TypeScript, Tailwind CSS, Framer Motion. Fonts (Geist, Syne) are self-hosted.
 
 ```bash
 npm install
@@ -25,4 +25,4 @@ Vercel builds and publishes the `main` branch automatically.
 - **Research:** `figure` picks a study's sketch from `components/site/Figure.tsx`.
 - **Software:** a project with a `demo` or `github` link is shown as finished work. Without one, it goes in the "In progress and ideas" list. Add an `image` from `public/images` to show it large.
 
-Sections are in `components/site/`. Motion helpers are in `components/site/motion.tsx`, with their styles at the bottom of `app/globals.css`. Visitors who ask for reduced motion get none of it, and the page is complete without JavaScript.
+Sections are in `components/site/`. The hero characters are drawn in `components/site/Sprite.tsx` and move in `components/site/Crew.tsx`; what they say is under `crew` in `lib/i18n/dict.ts`. Motion helpers are in `components/site/motion.tsx`, with their styles at the bottom of `app/globals.css`. Visitors who ask for reduced motion get none of it, and the page is complete without JavaScript.

@@ -1,12 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
+import type { Dict } from "@/lib/i18n/dict";
 import { aiSkills, engineeringSkills, profile, publications, type OngoingProject, type Project, type TimelineItem, type Tier } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import Figure from "./Figure";
 import NeonSign from "./Neon";
+import Peek, { useGaze } from "./Peek";
+import Sprite, { type SpriteName } from "./Sprite";
 import { Lean, Reveal, Spot } from "./motion";
 import { Out, Section } from "./ui";
 
@@ -14,12 +17,16 @@ const H3 = "hyphens-auto break-words font-display text-2xl font-bold text-white"
 
 /* ---------------------------------------------------------- research */
 
+/** Which character looks over which card. */
+const HOST: Record<string, SpriteName> = { "lite-transformer": "pip", "csi-har": "wave", "dual-cyclegan": "nori", "reliable-uncertainty": "iris", "consistent-faults": "sat" };
+
 function Study({ p }: { p: Project }) {
   const { t } = useI18n();
   return (
     <article>
       {p.figure && (
         <Spot className="rounded-lg">
+          {HOST[p.id] && <Peek name={HOST[p.id]} className="right-6" />}
           <Figure name={p.figure} />
         </Spot>
       )}
@@ -38,7 +45,7 @@ export function Research() {
   const { t, content } = useI18n();
   return (
     <Section id="research" title={t.research.title} description={t.research.description}>
-      <div className="mt-12 grid gap-x-10 gap-y-14 md:grid-cols-2">{content.researchProjects.map((p, i) => (
+      <div className="mt-20 grid gap-x-10 gap-y-24 md:grid-cols-2">{content.researchProjects.map((p, i) => (
           <Reveal key={p.id} delay={(i % 2) * 110}>
             <Study p={p} />
           </Reveal>
@@ -109,9 +116,10 @@ export function Ongoing() {
   const { t, content } = useI18n();
   return (
     <Section id="ongoing" title={t.ongoing.title}>
-      <div className="mt-10 grid items-start gap-8 lg:grid-cols-2">{content.ongoingProjects.map((p, i) => (
+      <div className="mt-20 grid items-start gap-x-8 gap-y-20 lg:grid-cols-2">{content.ongoingProjects.map((p, i) => (
           <Reveal key={p.id} delay={i * 110}>
             <Spot className="rounded-lg">
+              {HOST[p.id] && <Peek name={HOST[p.id]} className="right-8" />}
               <OngoingCard p={p} />
             </Spot>
           </Reveal>
@@ -288,37 +296,57 @@ export function Experience() {
 
 /* ----------------------------------------------------------- contact */
 
+type Reply = keyof Dict["contact"]["letty"];
+
 export function Contact() {
   const { t } = useI18n();
+  const letty = useGaze<HTMLButtonElement>();
+  const timer = useRef(0);
   const [copied, setCopied] = useState(false);
+  const [reply, setReply] = useState<Reply>("hello");
+  /** Letty nods and answers, then goes back to waiting. */
+  const agree = (r: Reply, ms = 3200) => {
+    setReply(r);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setReply("hello"), ms);
+  };
+  useEffect(() => () => window.clearTimeout(timer.current), []);
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(profile.email);
       setCopied(true);
+      agree("copied");
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
       window.location.href = `mailto:${profile.email}`;
     }
   };
+  const invite = { onPointerEnter: () => agree("yes"), onFocus: () => agree("yes") };
   return (
     <Section id="contact" title={t.contact.title} description={t.contact.text} className="grain overflow-hidden bg-[radial-gradient(50%_90%_at_100%_100%,rgb(var(--pink)/0.18),transparent_70%),radial-gradient(60%_90%_at_0%_100%,rgb(var(--blue)/0.18),transparent_70%)]">
-      <div aria-hidden className="pointer-events-none absolute -right-10 bottom-0 hidden w-[46%] opacity-60 lg:block">
-        <NeonSign id="contact" />
-      </div>
-      <p className="relative mt-9">
-        <a href={`mailto:${profile.email}`} className="break-words font-display text-[clamp(1.15rem,4.4vw,2.4rem)] font-bold text-white underline decoration-pink decoration-2 underline-offset-8 hover:text-blue">
+      <p className="relative z-10 mt-9">
+        <a {...invite} onClick={() => agree("sent", 6000)} href={`mailto:${profile.email}`} className="break-words font-display text-[clamp(1.15rem,4.4vw,2.4rem)] font-bold text-white underline decoration-pink decoration-2 underline-offset-8 hover:text-blue">
           {profile.email}
         </a>
       </p>
-      <button type="button" onClick={copy} className="btn btn-line mt-8">
+      <button {...invite} type="button" onClick={copy} className="btn btn-line relative z-10 mt-8">
         <span aria-live="polite">{copied ? t.contact.copied : t.contact.copy}</span>
       </button>
-      <div className="mt-12 flex flex-wrap gap-x-8 gap-y-3">
+      <div className="relative z-10 mt-12 flex flex-wrap gap-x-8 gap-y-3 lg:max-w-[60%]">
         {(["scholar", "github", "linkedin", "lab"] as const).map((k) => (
           <Out key={k} href={profile.links[k]}>{t.contact.links[k]}</Out>
         ))}
       </div>
       <p className="mt-6 text-muted">{t.contact.location}</p>
+      <div className="relative mx-auto mt-14 w-[250px] lg:absolute lg:-bottom-10 lg:right-10 lg:mt-0 lg:w-[290px]">
+        <NeonSign id="contact" className="pointer-events-none !absolute -left-[32%] bottom-[2%] w-[164%] opacity-50" />
+        <p aria-hidden className="bubble bubble-still" key={reply}>
+          {t.contact.letty[reply]}
+        </p>
+        <button ref={letty} type="button" onClick={() => agree("yes")} aria-label={t.contact.lettyLabel} data-mood={reply === "hello" ? "ok" : "happy"} data-yes={reply === "hello" ? undefined : ""} className="letty relative mx-auto block w-[200px] lg:w-[230px]">
+          <Sprite name="letty" id="letty" />
+        </button>
+      </div>
     </Section>
   );
 }
