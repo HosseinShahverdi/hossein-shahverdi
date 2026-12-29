@@ -20,8 +20,8 @@ function Cycle() {
     <>
       {head(94, false)}
       {head(326, true)}
-      <path d="M170 88Q210 66 250 88m-13 -2l13 2l-6 -12" fill="none" stroke={BLUE} strokeWidth="2.5" />
-      <path d="M250 134Q210 156 170 134m13 2l-13 -2l6 12" fill="none" stroke={PINK} strokeWidth="2.5" />
+      <path d="M170 88Q210 66 250 88m-13 -2l13 2l-6 -12" fill="none" stroke={BLUE} strokeWidth="2.5" pathLength={1} className="draw" />
+      <path d="M250 134Q210 156 170 134m13 2l-13 -2l6 12" fill="none" stroke={PINK} strokeWidth="2.5" pathLength={1} className="draw [--wait:700ms]" />
     </>
   );
 }
@@ -36,10 +36,10 @@ function Imu() {
     }).join("");
   return (
     <>
-      <rect x={196} y={16} width={112} height={188} rx={6} fill={PINK} fillOpacity=".12" stroke={PINK} strokeWidth="2" />
-      <path d={line(54, 20, 0.17, 0)} fill="none" stroke={BLUE} strokeWidth="2.5" />
-      <path d={line(110, 17, 0.17, 1.4)} fill="none" stroke={TRUTH} strokeWidth="2" opacity=".8" />
-      <path d={line(166, 20, 0.17, 2.6)} fill="none" stroke={BLUE} strokeWidth="2" opacity=".6" />
+      <rect x={196} y={16} width={112} height={188} rx={6} fill={PINK} fillOpacity=".12" stroke={PINK} strokeWidth="2" className="appear [--wait:1100ms]" />
+      <path d={line(54, 20, 0.17, 0)} fill="none" stroke={BLUE} strokeWidth="2.5" pathLength={1} className="draw" />
+      <path d={line(110, 17, 0.17, 1.4)} fill="none" stroke={TRUTH} strokeWidth="2" opacity=".8" pathLength={1} className="draw [--wait:150ms]" />
+      <path d={line(166, 20, 0.17, 2.6)} fill="none" stroke={BLUE} strokeWidth="2" opacity=".6" pathLength={1} className="draw [--wait:300ms]" />
     </>
   );
 }
@@ -60,7 +60,7 @@ function Csi() {
         const v = d > 0 ? 0.45 + speckle * 0.4 : 0.05 + speckle * 0.2;
         return <rect key={i} x={x(c)} y={20 + r * 15} width={14} height={14} fill={BLUE} fillOpacity={v.toFixed(2)} />;
       })}
-      <path d={`M${Array.from({ length: cols }, (_, c) => `${x(c) + 7} ${(20 + (edge(c) + 0.5) * 15).toFixed(1)}`).join("L")}`} fill="none" stroke={PINK} strokeWidth="3" strokeLinejoin="round" />
+      <path d={`M${Array.from({ length: cols }, (_, c) => `${x(c) + 7} ${(20 + (edge(c) + 0.5) * 15).toFixed(1)}`).join("L")}`} fill="none" stroke={PINK} strokeWidth="3" strokeLinejoin="round" pathLength={1} className="draw [--wait:350ms]" />
     </>
   );
 }
@@ -72,12 +72,12 @@ function Report() {
     <>
       <path d="M72 20V200" stroke={DIM} strokeWidth="2" />
       {bars.map((b, i) => (
-        <rect key={i} x={b > 0 ? 72 : 72 + b} y={30 + i * 34} width={Math.abs(b)} height={20} rx={2} fill={b > 0 ? BLUE : PINK} />
+        <rect key={i} x={b > 0 ? 72 : 72 + b} y={30 + i * 34} width={Math.abs(b)} height={20} rx={2} fill={b > 0 ? BLUE : PINK} className="grow" style={{ transformOrigin: "72px 0", "--wait": `${i * 90}ms` } as React.CSSProperties} />
       ))}
       <path d="M184 110H224m-10 -8l10 8l-10 8" fill="none" stroke={TRUTH} strokeWidth="2.5" />
       <rect x={244} y={20} width={156} height={180} rx={6} fill="rgb(var(--night))" stroke={DIM} strokeWidth="2" />
       {[112, 124, 92, 0, 124, 108, 60].map((w, i) =>
-        w ? <rect key={i} x={260} y={40 + i * 21} width={w} height={8} rx={4} fill={TRUTH} fillOpacity={i === 0 ? 0.95 : 0.45} /> : null,
+        w ? <rect key={i} x={260} y={40 + i * 21} width={w} height={8} rx={4} fill={TRUTH} fillOpacity={i === 0 ? 0.95 : 0.45} className="grow" style={{ transformOrigin: "260px 0", "--wait": `${650 + i * 110}ms` } as React.CSSProperties} /> : null,
       )}
     </>
   );

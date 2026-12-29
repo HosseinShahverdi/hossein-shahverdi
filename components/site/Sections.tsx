@@ -6,6 +6,8 @@ import { useI18n } from "@/lib/i18n";
 import { aiSkills, engineeringSkills, profile, publications, type OngoingProject, type Project, type TimelineItem, type Tier } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import Figure from "./Figure";
+import NeonSign from "./Neon";
+import { Lean, Reveal, Spot } from "./motion";
 import { Out, Section } from "./ui";
 
 const H3 = "hyphens-auto break-words font-display text-2xl font-bold text-white";
@@ -15,8 +17,12 @@ const H3 = "hyphens-auto break-words font-display text-2xl font-bold text-white"
 function Study({ p }: { p: Project }) {
   const { t } = useI18n();
   return (
-    <article className="flex flex-col">
-      {p.figure && <Figure name={p.figure} />}
+    <article>
+      {p.figure && (
+        <Spot className="rounded-lg">
+          <Figure name={p.figure} />
+        </Spot>
+      )}
       <h3 className="mt-5 text-xl font-semibold leading-snug text-white">{p.title}</h3>
       <p className="mt-2 leading-relaxed text-muted">{p.description}</p>
       <p className="mt-3 text-[15px] text-ink">{p.tags.join(", ")}</p>
@@ -32,7 +38,11 @@ export function Research() {
   const { t, content } = useI18n();
   return (
     <Section id="research" title={t.research.title} description={t.research.description}>
-      <div className="mt-12 grid gap-x-10 gap-y-14 md:grid-cols-2">{content.researchProjects.map((p) => <Study key={p.id} p={p} />)}</div>
+      <div className="mt-12 grid gap-x-10 gap-y-14 md:grid-cols-2">{content.researchProjects.map((p, i) => (
+          <Reveal key={p.id} delay={(i % 2) * 110}>
+            <Study p={p} />
+          </Reveal>
+        ))}</div>
       <p className="mt-10 text-[15px] text-muted">{t.research.sketch}</p>
     </Section>
   );
@@ -70,7 +80,7 @@ export function Interests() {
 function OngoingCard({ p }: { p: OngoingProject }) {
   const { t } = useI18n();
   return (
-    <article className="rounded-lg border border-line bg-panel/60 p-6 sm:p-8">
+    <article className="relative rounded-lg border border-line bg-panel/60 p-6 sm:p-8">
       <p className="text-[15px] font-semibold text-amber">{t.ongoing.label}</p>
       <h3 className={cn("mt-2 leading-snug", H3)}>{p.title}</h3>
       <p className="mt-3 text-ink">
@@ -99,7 +109,13 @@ export function Ongoing() {
   const { t, content } = useI18n();
   return (
     <Section id="ongoing" title={t.ongoing.title}>
-      <div className="mt-10 grid items-start gap-8 lg:grid-cols-2">{content.ongoingProjects.map((p) => <OngoingCard key={p.id} p={p} />)}</div>
+      <div className="mt-10 grid items-start gap-8 lg:grid-cols-2">{content.ongoingProjects.map((p, i) => (
+          <Reveal key={p.id} delay={i * 110}>
+            <Spot className="rounded-lg">
+              <OngoingCard p={p} />
+            </Spot>
+          </Reveal>
+        ))}</div>
     </Section>
   );
 }
@@ -116,7 +132,7 @@ export function Papers() {
         {publications.map((p) => {
           const [before, after] = p.authors.split(ME);
           return (
-            <li key={p.title} className="grid gap-x-8 gap-y-1 border-t border-line py-6 sm:grid-cols-[4rem_1fr]">
+            <li key={p.title} className="paper grid gap-x-8 gap-y-1 border-t border-line py-6 sm:grid-cols-[4rem_1fr]">
               <p className="text-lg tabular-nums text-muted">{p.year}</p>
               <div>
                 <h3 className="max-w-[62ch] text-lg font-medium leading-snug">{p.url ? <Out href={p.url}>{p.title}</Out> : p.title}</h3>
@@ -149,8 +165,12 @@ function Product({ p }: { p: Project }) {
   return (
     <article className={p.image ? "grid items-center gap-x-12 gap-y-6 lg:grid-cols-[1.35fr_1fr]" : "border-t border-line pt-10"}>
       {p.image && (
-        // eslint-disable-next-line @next/next/no-img-element -- static export has no image optimiser
-        <img src={p.image.src} width={p.image.width} height={p.image.height} alt={`${p.title}: ${p.tagline}`} loading="lazy" className="h-auto w-full rounded-lg border border-line" />
+        <Lean>
+          <Spot className="rounded-lg shadow-[0_30px_80px_-40px_rgb(var(--blue)/0.7)]">
+            {/* eslint-disable-next-line @next/next/no-img-element -- static export has no image optimiser */}
+            <img src={p.image.src} width={p.image.width} height={p.image.height} alt={`${p.title}: ${p.tagline}`} loading="lazy" className="h-auto w-full rounded-lg border border-line" />
+          </Spot>
+        </Lean>
       )}
       <div className="max-w-[60ch]">
         <h3 className={H3}>{p.title}</h3>
@@ -172,7 +192,11 @@ export function Software() {
   const next = content.engineeringProjects.filter((p) => !p.demo && !p.github).sort((a, b) => a.status.localeCompare(b.status));
   return (
     <Section id="software" title={t.software.title} description={t.software.description}>
-      <div className="mt-12 space-y-16">{done.map((p) => <Product key={p.id} p={p} />)}</div>
+      <div className="mt-12 space-y-16">{done.map((p) => (
+          <Reveal key={p.id}>
+            <Product p={p} />
+          </Reveal>
+        ))}</div>
 
       <h3 className={`mt-20 ${H3}`}>{t.software.nextTitle}</h3>
       <p className="mt-2 text-muted">{t.software.nextText}</p>
@@ -200,7 +224,7 @@ function Entries({ title, items }: { title: string; items: TimelineItem[] }) {
       <h3 className={H3}>{title}</h3>
       <ol className="mt-6 space-y-9">
         {items.map((it) => (
-          <li key={it.period + it.title}>
+          <li key={it.period + it.title + it.org}>
             <p className="text-[15px] tabular-nums text-blue">{it.period}</p>
             <h4 className="mt-1 text-lg font-semibold text-white">{it.title}</h4>
             <p className="text-ink">{it.org}</p>
@@ -277,8 +301,11 @@ export function Contact() {
     }
   };
   return (
-    <Section id="contact" title={t.contact.title} description={t.contact.text} className="grain relative bg-[radial-gradient(50%_90%_at_100%_100%,rgb(var(--pink)/0.18),transparent_70%),radial-gradient(60%_90%_at_0%_100%,rgb(var(--blue)/0.18),transparent_70%)]">
-      <p className="mt-9">
+    <Section id="contact" title={t.contact.title} description={t.contact.text} className="grain overflow-hidden bg-[radial-gradient(50%_90%_at_100%_100%,rgb(var(--pink)/0.18),transparent_70%),radial-gradient(60%_90%_at_0%_100%,rgb(var(--blue)/0.18),transparent_70%)]">
+      <div aria-hidden className="pointer-events-none absolute -right-10 bottom-0 hidden w-[46%] opacity-60 lg:block">
+        <NeonSign id="contact" />
+      </div>
+      <p className="relative mt-9">
         <a href={`mailto:${profile.email}`} className="break-words font-display text-[clamp(1.15rem,4.4vw,2.4rem)] font-bold text-white underline decoration-pink decoration-2 underline-offset-8 hover:text-blue">
           {profile.email}
         </a>

@@ -3,12 +3,14 @@
 import { ArrowUpRight } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+import { Reveal } from "./motion";
 
 /** A page section with a heading on the left edge and an optional sentence under it. */
 export function Section({ id, title, description, className, children }: { id: string; title: string; description?: string; className?: string; children: React.ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={cn("border-t border-line/60 py-20 sm:py-28", className)}>
-      <div className="container-x">
+    <section id={id} aria-labelledby={`${id}-title`} className={cn("relative py-20 sm:py-28", className)}>
+      <Reveal className="rule">{null}</Reveal>
+      <div className="container-x relative">
         <h2 id={`${id}-title`} className="hyphens-auto break-words font-display text-[clamp(1.75rem,5vw,3.4rem)] font-bold leading-[1.05] text-white">
           {title}
         </h2>
@@ -28,7 +30,7 @@ export function Out({ href, about, className = "link", children }: { href: strin
       <span className="sr-only">
         {about && `: ${about}`} ({t.a11y.newTab})
       </span>
-      <ArrowUpRight size={16} aria-hidden className="ml-1 inline align-[-0.15em]" />
+      <ArrowUpRight size={16} aria-hidden className="out-arrow ml-1 inline align-[-0.15em]" />
     </a>
   );
 }

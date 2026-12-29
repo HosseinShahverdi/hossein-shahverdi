@@ -25,4 +25,4 @@ Vercel builds and publishes the `main` branch automatically.
 - **Research:** `figure` picks a study's sketch from `components/site/Figure.tsx`.
 - **Software:** a project with a `demo` or `github` link is shown as finished work. Without one, it goes in the "In progress and ideas" list. Add an `image` from `public/images` to show it large.
 
-Sections are in `components/site/`. Visitors who ask for reduced motion get no animation.
+Sections are in `components/site/`. Motion helpers are in `components/site/motion.tsx`, with their styles at the bottom of `app/globals.css`. Visitors who ask for reduced motion get none of it, and the page is complete without JavaScript.

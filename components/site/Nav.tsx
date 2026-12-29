@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { motion, useScroll, useSpring } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { LOCALES, LOCALE_META } from "@/lib/i18n/config";
@@ -15,6 +16,7 @@ export default function Nav() {
   const { t, locale, setLocale } = useI18n();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
+  const progress = useSpring(useScroll().scrollYProgress, { stiffness: 140, damping: 30, mass: 0.4 });
 
   useEffect(() => {
     const target = OLD_IDS[location.hash.slice(1)];
@@ -42,8 +44,9 @@ export default function Nav() {
         </a>
         <nav aria-label={t.a11y.main} className="hidden items-center gap-6 lg:flex">
           {LINKS.map((id) => (
-            <a key={id} href={`#${id}`} aria-current={active === id ? "location" : undefined} className={cn("py-2 text-[15px] transition-colors hover:text-white", active === id ? "text-white" : "text-muted")}>
+            <a key={id} href={`#${id}`} aria-current={active === id ? "location" : undefined} className={cn("relative py-2 text-[15px] transition-colors hover:text-white", active === id ? "text-white" : "text-muted")}>
               {t.nav[id]}
+              {active === id && <motion.span layoutId="here" className="absolute inset-x-0 -bottom-px h-0.5 rounded bg-pink shadow-[0_0_10px_rgb(var(--pink))]" transition={{ type: "spring", stiffness: 420, damping: 36 }} />}
             </a>
           ))}
         </nav>
@@ -68,6 +71,7 @@ export default function Nav() {
           </a>
         ))}
       </nav>
+      <motion.div aria-hidden style={{ scaleX: progress }} className="absolute inset-x-0 -bottom-px h-px origin-left bg-gradient-to-r from-blue to-pink" />
     </header>
   );
 }
