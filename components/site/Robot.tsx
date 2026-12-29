@@ -3,10 +3,11 @@
 import { useEffect, useRef } from "react";
 import { animate, motion, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from "framer-motion";
 
-/** One identity colour per research stage: AI, ML, DL, Medical, Science. The ring on the face takes this colour. */
-export const STAGE_COLORS = ["#4d7cff", "#22d3ee", "#a78bfa", "#5eead4", "#fcd34d"];
+/** Ring and rim-light colours, matching the tokens in globals.css. */
+const RING_COLOR = "#2fa8f0";
+const RIM_PINK = "#f0409a";
 const STOPS = [0, 0.2, 0.4, 0.6, 0.8, 1];
-const COLOR_STOPS = [STAGE_COLORS[0], STAGE_COLORS[1], STAGE_COLORS[2], STAGE_COLORS[3], STAGE_COLORS[4], STAGE_COLORS[4]];
+const COLOR_STOPS = STOPS.map(() => RING_COLOR);
 
 /** Centre and radius of the glowing ring on the face (SVG units). */
 const RING = { x: 292, y: 256, r: 64 };
@@ -150,7 +151,7 @@ export default function Robot({ progress, label, className, interactive = false,
       <g className="robot-float">
         {/* body */}
         <motion.g id="body" style={{ y: collarY }}>
-          <path d="M185 475 C145 494 105 525 72 570 C37 618 18 690 0 900 H600 L600 620 C559 588 519 555 476 528 C440 505 403 486 365 476 Z" fill="url(#rb-fabric)" stroke="#182330" strokeWidth="4" />
+          <path d="M185 475 C145 494 105 525 72 570 C37 618 18 690 0 900 H612 C600 720 580 640 545 590 C522 562 500 543 476 528 C440 505 403 486 365 476 Z" fill="url(#rb-fabric)" stroke="#182330" strokeWidth="4" />
           <path d="M178 532 C123 578 91 654 75 900 M424 523 C488 585 533 683 552 900" fill="none" stroke="#273442" strokeWidth="3" opacity=".65" />
           <path d="M58 690 C112 657 155 646 205 650 M405 649 C462 646 511 671 565 711" fill="none" stroke="#111b27" strokeWidth="5" opacity=".8" />
         </motion.g>
@@ -170,7 +171,8 @@ export default function Robot({ progress, label, className, interactive = false,
             strokeWidth="5"
             strokeLinejoin="round"
           />
-          <path d="M176 470 Q149 505 143 550 M432 462 Q473 484 491 535" fill="none" stroke="#39495a" strokeWidth="3" opacity=".55" />
+          <path d="M176 470 Q149 505 143 550" fill="none" stroke={RING_COLOR} strokeWidth="4" strokeLinecap="round" opacity=".6" />
+          <path d="M436 462 Q490 484 512 540" fill="none" stroke={RIM_PINK} strokeWidth="5" strokeLinecap="round" opacity=".7" />
           <path d="M183 480 Q221 530 244 570 M421 474 Q391 520 365 556" fill="none" stroke="#020509" strokeWidth="12" opacity=".85" />
           <path d="M246 543 Q293 581 348 558" fill="none" stroke="#4b5a68" strokeWidth="2" opacity=".45" />
         </motion.g>
@@ -192,7 +194,8 @@ export default function Robot({ progress, label, className, interactive = false,
           />
           <path d="M119 169 C143 89 221 47 302 48 C373 48 431 77 460 127 C418 100 366 88 315 91 C236 94 171 125 119 169Z" fill="url(#rb-shine)" opacity=".72" />
           <path d="M125 198 C162 132 244 100 321 105 C389 108 438 132 469 171 C447 139 396 125 347 126 C264 128 187 157 125 220Z" fill="#a8bfd5" opacity=".12" />
-          <path d="M105 237 Q99 331 145 390 Q171 423 217 444" fill="none" stroke="#526477" strokeWidth="4" opacity=".45" />
+          <path d="M170 92 Q92 160 103 262 Q104 336 145 390 Q171 423 217 444" fill="none" stroke={RING_COLOR} strokeWidth="5" strokeLinecap="round" opacity=".8" filter="url(#rb-tightGlow)" />
+          <path d="M392 62 Q452 92 474 160 Q482 190 482 216" fill="none" stroke={RIM_PINK} strokeWidth="6" strokeLinecap="round" opacity=".85" filter="url(#rb-tightGlow)" />
           <path d="M155 398 Q220 466 307 465 Q382 464 431 418" fill="none" stroke="#000" strokeWidth="9" opacity=".7" />
           <path d="M170 88 Q235 39 315 43 Q391 46 431 91 Q386 67 322 70 Q237 72 170 112Z" fill="#d7e7f7" opacity=".26" />
 
@@ -245,7 +248,7 @@ export default function Robot({ progress, label, className, interactive = false,
           trigger();
         }
       }}
-      className="focus-ring pointer-events-auto h-full cursor-pointer rounded-[2rem] outline-none"
+      className="pointer-events-auto h-full cursor-pointer"
     >
       {svg}
     </div>

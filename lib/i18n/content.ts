@@ -1,6 +1,6 @@
 import {
-  engineeringProjects, researchProjects, engineeringTimeline, researchTimeline, experiments,
-  type Project, type TimelineItem, type Experiment,
+  engineeringProjects, researchProjects, engineeringTimeline, education, interestDetails, ongoingProjects, researchInterests,
+  type Interest, type OngoingProject, type Project, type TimelineItem,
 } from "@/lib/data";
 import type { Locale } from "./config";
 
@@ -28,7 +28,7 @@ const PROJECTS_DE: Record<string, ProjectDe> = {
   huci: {
     category: "Mobil",
     tagline: "Eine mobile App, veröffentlicht in einem echten App-Store.",
-    description: "HUCI ist eine mobile App von ChanceFlip, veröffentlicht auf Cafe Bazaar. Hossein leitete das App-Team, das sie gebaut und veröffentlicht hat.",
+    description: "HUCI ist eine mobile App von ChanceFlip, veröffentlicht auf Cafe Bazaar. Ich leitete das App-Team, das sie gebaut und veröffentlicht hat.",
     highlights: ["Veröffentlicht auf Cafe Bazaar", "Leitung des App-Teams als App Team Lead", "Mit Flutter gegen eine REST-API gebaut"],
   },
   promptshield: {
@@ -39,7 +39,7 @@ const PROJECTS_DE: Record<string, ProjectDe> = {
   },
   kinetica: {
     category: "KI + Mobil",
-    tagline: "Mein Thesis-Modell als mobiles SDK.",
+    tagline: "Mein Transformer zur Aktivitätserkennung als mobiles SDK.",
     description: "Ein Flutter-Plugin, das einen parametereffizienten Transformer auf dem IMU-Datenstrom des Telefons ausführt und Aktivitätsereignisse in Echtzeit liefert. Kein Server, und keine Sensordaten verlassen das Gerät.",
     highlights: ["TFLite-Export mit int8-Quantisierung", "Streaming-Fenster für niedrige Latenz", "Platform Channels für Android und iOS", "Datenschutz zuerst: Inferenz vollständig auf dem Gerät"],
   },
@@ -70,8 +70,8 @@ const PROJECTS_DE: Record<string, ProjectDe> = {
   "dual-cyclegan": {
     category: "Medizinische Bildgebung",
     tagline: "MRT-Kontraste synthetisieren, die nie aufgenommen wurden.",
-    description: "Mitentwicklung eines 3D-Dual-CycleGAN für die MRT-Synthese über Kontraste hinweg, trainiert mit Multi-GPU-PyTorch. Veröffentlicht im Egyptian Journal of Radiology and Nuclear Medicine.",
-    highlights: ["Volumetrische (3D) Bild-zu-Bild-Übersetzung", "Zyklenkonsistenz in beide Richtungen", "Multi-GPU-Trainingspipeline"],
+    description: "Mitentwicklung eines Dual-CycleGAN, das einen MRT-Kontrast aus einem anderen vorhersagt. Veröffentlicht im Egyptian Journal of Radiology and Nuclear Medicine.",
+    highlights: ["Bild-zu-Bild-Übersetzung zwischen MRT-Kontrasten", "Zyklenkonsistenz in beide Richtungen"],
   },
   uphair: {
     category: "Erklärbare KI",
@@ -84,6 +84,9 @@ const PROJECTS_DE: Record<string, ProjectDe> = {
 type TimeDe = Pick<TimelineItem, "title" | "org" | "text"> & { period?: string };
 
 const ENG_TIMELINE_DE: TimeDe[] = [
+  { period: "2026 – heute", title: "Full-Stack-Entwickler und Spezialist für Claude Skills", org: "Mouneskhah Studio", text: "Ich baue Websites und schreibe Claude Skills für Web- und Grafikdesign." },
+  { period: "2026 – heute", title: "Dozent für Python und KI", org: "Farasoo Sepidar, Zentrum für technische und berufliche Bildung", text: "Ich unterrichte Python und KI." },
+  { period: "2025 – heute", title: "Lehrer für Python und KI", org: "Privatschule Mehr Azin", text: "Ich unterrichte Schülerinnen und Schüler in Python und KI." },
   { period: "Jetzt", title: "Open-Source-Werkzeuge für KI und Sicherheit", org: "Selbstständig", text: "PhantomScope, VaultLine und Forgeline entstehen öffentlich, während ich mich in Docker, Kubernetes und die Kali-Toolchain vertiefe." },
   { period: "2023 – 2024", title: "Forschungspraktikum", org: "Labor für biomedizinische und neurowissenschaftliche Forschung", text: "Wartung und Kalibrierung von CT- und MRT-Geräten sowie Aufbau von EEG-Erfassungs- und Analysepipelines zur Alzheimer-Diagnostik." },
   { period: "2020 – 2023", title: "Wissenschaftlicher Mitarbeiter", org: "NAIRG Lab, Shahid-Beheshti-Universität", text: "Entwurf eines leichtgewichtigen Transformers zur Aktivitätserkennung auf dem Gerät und Aufbau von WLAN-CSI-Vorverarbeitung. Daraus entstanden vier Veröffentlichungen." },
@@ -91,23 +94,45 @@ const ENG_TIMELINE_DE: TimeDe[] = [
   { period: "2018 – 2022", title: "Tutor und Lehrassistent", org: "Sahand-Technische-Universität, Shahid-Beheshti-Universität", text: "Digitale Signalverarbeitung, Telekommunikationsnetze, Rechnernetze und konvexe Optimierung." },
 ];
 
-const RES_TIMELINE_DE: TimeDe[] = [
-  { title: "UPhAIR-Preprint und Bewerbung auf Promotionsstellen", org: "medRxiv", text: "Erklärbare KI für die Vorhersage der IDH-Mutation bei Gliomen. Jetzt Bewerbungen auf Promotionsprogramme in effizienter und vertrauenswürdiger KI." },
-  { title: "Masterarbeit in London vorgestellt", org: "IHIET-FS 2025, University of East London", text: "Der leichtgewichtige HAR-Transformer, vorgestellt auf einer internationalen Konferenz." },
-  { title: "3D Dual-CycleGAN veröffentlicht", org: "Egyptian J. Radiology and Nuclear Medicine", text: "MRT-Synthese über Kontraste hinweg mit volumetrischen, zyklenkonsistenten GANs." },
-  { title: "Master abgeschlossen, Arbeit mit 20/20 bewertet", org: "Shahid-Beheshti-Universität", text: "Zwei Zeitschriftenartikel zu WLAN-CSI-Sensorik, ein JNM-Abstract zur PET/CT-Übersetzung und ein Forschungspraktikum mit EEG." },
-  { title: "Platz 312 von über 50.000 landesweit", org: "Iranische Master-Aufnahmeprüfung", text: "Start im Master Telekommunikationstechnik und im NAIRG Lab; später Platz 3 im Notenschnitt des Jahrgangs." },
-  { period: "2014 – 2019", title: "B.Sc. Elektrotechnik", org: "Sahand-Technische-Universität", text: "Top 4 % von über 500.000 in der Aufnahmeprüfung. Abschlussarbeit zur Objektverfolgung mit Partikelfiltern; Tutor für DSP und Netze." },
+const EDUCATION_DE: TimeDe[] = [
+  { title: "M.Sc. Telekommunikationstechnik", org: "Shahid-Beheshti-Universität", text: "Abschlussarbeit mit 20/20 bewertet, drittbester Notenschnitt des Jahrgangs. Zulassung nach Platz 312 von über 50.000 in der landesweiten Aufnahmeprüfung." },
+  { title: "B.Sc. Elektrotechnik", org: "Sahand-Technische-Universität", text: "Abschlussprojekt zur Objektverfolgung mit Partikelfiltern. Top 4 % von über 500.000 in der landesweiten Aufnahmeprüfung." },
 ];
 
-const EXPERIMENTS_DE: Record<string, Pick<Experiment, "question" | "approach">> = {
-  packetlens: { question: "Kann ein Zeitreihen-Transformer Angriffe in rohen Netzwerkflüssen erkennen?", approach: "Flüsse als multivariate Sequenzen behandeln, den leichtgewichtigen HAR-Transformer wiederverwenden und auf CIC-IDS2017 und UNSW-NB15 gegen baumbasierte Baselines testen." },
-  mirage: { question: "Wie leicht lassen sich sensorbasierte Aktivitätsmodelle täuschen, und wie verteidigt man sie?", approach: "Physikalisch plausible adversariale Störungen auf IMU-Strömen erzeugen (FGSM, PGD), dann adversariales Training und Eingabebereinigung testen." },
-  featherweight: { question: "Wie klein darf ein HAR-Transformer werden, bevor die Genauigkeit einbricht?", approach: "Destillation, strukturiertes Pruning und int8-Quantisierung, gemessen als Genauigkeit gegen reale Latenz auf dem Telefon." },
-  wavesense: { question: "Raumpräsenz-Erkennung mit einem Fünf-Dollar-WLAN-Chip?", approach: "ESP32-CSI-Erfassung, Kantenerkennungs-Merkmale und ein winziges CNN, gestreamt an ein Live-Dashboard im Browser." },
+const INTERESTS_DE: Record<string, Pick<Interest, "title" | "text">> = {
+  "trustworthy-generative-ai": {
+    title: "Erklärbare und vertrauenswürdige generative KI in der Medizin",
+    text: "Mich interessiert, wie sich medizinische Sprach- und Vision-Language-Modelle leichter überprüfen lassen. Dazu gehören in Bildbefunden verankerte Berichte, die Interpretierbarkeit medizinischer Foundation-Modelle, kontrafaktische Erklärungen, klinische Agenten, die sich bei Unsicherheit enthalten, und die Prüfung auf Verzerrungen.",
+  },
 };
 
-const TAGS_DE: Record<string, string> = { Security: "Sicherheit", Mobile: "Mobil", "Time series": "Zeitreihen", "Signal processing": "Signalverarbeitung", Transformers: "Transformer", "Wi-Fi CSI": "WLAN-CSI" };
+const ONGOING_DE: Record<string, Pick<OngoingProject, "title" | "collaborator" | "summary" | "description">> = {
+  "reliable-uncertainty": {
+    title: "Verlässliche Unsicherheit für die medizinische Bildsegmentierung über Krankenhäuser hinweg",
+    collaborator: "Dr. Reza Shahbazian",
+    summary: "Prüft, ob die Unsicherheitsgarantien medizinischer Segmentierungsmodelle in Krankenhäusern gelten, auf deren Daten sie nicht trainiert wurden, und wie sie sich wiederherstellen lassen.",
+    description: [
+      "Ein Segmentierungsmodell, das in einem Krankenhaus trainiert wurde, kann auf Bildern aus einem anderen an Genauigkeit verlieren, und auch seine Unsicherheitsschätzungen sind dann möglicherweise nicht mehr vertrauenswürdig. Dieses Projekt fragt, ob die statistischen Garantien der konformen Vorhersage diese Verschiebung überstehen und was nötig ist, um sie wiederherzustellen.",
+      "Wir trainieren Modelle mit den Daten eines einzigen Krankenhauses und testen sie auf den übrigen, anhand der Segmentierung von Sehnervenkopf und Exkavation in fünf öffentlichen Fundus-Datensätzen (REFUGE, Drishti-GS, ORIGA, BinRushed und Magrabia). Die Arbeit verbindet Domänengeneralisierung durch Datenaugmentierung, Unsicherheitsschätzung, konforme Risikokontrolle und visuelle Erklärungen. Derzeit untersuchen wir, warum Garantien in neuen Krankenhäusern versagen und wie sie sich mit wenigen oder ganz ohne neue annotierte Daten zurückgewinnen lassen.",
+    ],
+  },
+  "consistent-faults": {
+    title: "Robuste GNSS/IMU-Fusion bei konsistenten Fehlern",
+    collaborator: "Dr. Elham Ahmadi, Universität Vaasa",
+    summary: "Untersucht, warum robuste GNSS/IMU-Fusion Satellitenfehler übersehen kann, die miteinander übereinstimmen, und wie man sie erkennt.",
+    description: [
+      "In dicht bebauten Städten können blockierte und reflektierte Satellitensignale große Positionsfehler verursachen. Robuste Schätzer verringern diese Fehler, indem sie Satelliten, die von den übrigen abweichen, schwächer gewichten. Dieses Projekt fragt, was geschieht, wenn fehlerhafte Messungen miteinander übereinstimmen und deshalb gesund aussehen.",
+      "Wir bauen einen eng gekoppelten GNSS/IMU-Faktorgraphen auf realen städtischen Fahrdaten (UrbanNav, Hongkong) und fügen kontrollierte Fehler ein, von Ausreißern einzelner Satelliten bis zu Fehlern, die zu einer falschen Position passen. Mit diesen Tests vergleichen wir robuste Verlustfunktionen (Huber, Cauchy, Barron) und Detektoren auf Basis von Inertialdaten. Die nächsten Schritte sind eine Online-Gewichtung der Messungen pro Epoche und die Nutzung von Signalauthentifizierung als unabhängiger Vertrauensnachweis.",
+    ],
+  },
+};
+
+const TAGS_DE: Record<string, string> = { Security: "Sicherheit", Mobile: "Mobil", "Time series": "Zeitreihen", "Signal processing": "Signalverarbeitung", Transformers: "Transformer", 
+  "Efficient deep learning": "Effizientes Deep Learning", "Transformers for time series": "Transformer für Zeitreihen", "Explainable AI": "Erklärbare KI", "Distributed training": "Verteiltes Training", "Medical imaging": "Medizinische Bildgebung",
+  "Domain generalization": "Domänengeneralisierung", "Conformal risk control": "Konforme Risikokontrolle", "Uncertainty quantification": "Unsicherheitsquantifizierung", "Medical image segmentation": "Medizinische Bildsegmentierung",
+  "GNSS/IMU fusion": "GNSS/IMU-Fusion", "Factor graph optimization": "Faktorgraph-Optimierung", "Robust estimation": "Robuste Schätzung", "Fault detection": "Fehlererkennung", "Resilient navigation": "Resiliente Navigation", "Wi-Fi CSI": "WLAN-CSI" };
+
+const tag = (text: string, locale: Locale) => (locale === "en" ? text : (TAGS_DE[text] ?? text));
 
 const mapProject = (p: Project, locale: Locale): Project => {
   if (locale === "en") return p;
@@ -122,7 +147,9 @@ export function getContent(locale: Locale) {
     engineeringProjects: engineeringProjects.map((p) => mapProject(p, locale)),
     researchProjects: researchProjects.map((p) => mapProject(p, locale)),
     engineeringTimeline: mapTimeline(engineeringTimeline, ENG_TIMELINE_DE, locale),
-    researchTimeline: mapTimeline(researchTimeline, RES_TIMELINE_DE, locale),
-    experiments: experiments.map((e) => (locale === "en" ? e : { ...e, ...EXPERIMENTS_DE[e.id] })),
+    researchInterests: researchInterests.map((i) => tag(i, locale)),
+    interestDetails: interestDetails.map((i) => (locale === "en" ? i : { ...i, ...INTERESTS_DE[i.id] })),
+    ongoingProjects: ongoingProjects.map((p) => (locale === "en" ? p : { ...p, ...ONGOING_DE[p.id], keywords: p.keywords.map((k) => tag(k, locale)) })),
+    education: mapTimeline(education, EDUCATION_DE, locale),
   };
 }

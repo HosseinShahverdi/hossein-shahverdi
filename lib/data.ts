@@ -11,7 +11,7 @@ export type Status =
   | "Published"
   | "Preprint"
   | "Planned";
-export type ArtVariant = "radar" | "hex" | "nodes" | "orbit" | "wave" | "grid";
+export type FigureName = "cycle" | "imu" | "csi" | "report";
 
 export type Project = {
   id: string;
@@ -23,8 +23,10 @@ export type Project = {
   category: string;
   status: Status;
   year: string;
-  art: ArtVariant;
-  featured?: boolean;
+  /** Research only: the explanatory sketch (components/site/Figure.tsx). */
+  figure?: FigureName;
+  /** Software only: a real screenshot in /public/images. Projects with one are shown large. */
+  image?: { src: string; width: number; height: number };
   demo?: string;
   github?: string;
   paper?: string;
@@ -34,13 +36,12 @@ export const profile = {
   name: "Hossein Shahverdi",
   first: "Hossein",
   last: "Shahverdi",
-  roles: ["AI engineer", "Cybersecurity specialist", "Full-stack developer"],
   location: "Tabriz, Iran",
   timezone: "Asia/Tehran",
   email: "h.shahverdi1997@gmail.com",
   links: {
-    github: "https://github.com/HosseinShahverdi", // TODO: real handle
-    linkedin: "https://www.linkedin.com/in/hossein-shahverdi/", // TODO
+    github: "https://github.com/HosseinShahverdi",
+    linkedin: "https://www.linkedin.com/in/hossein-shahverdi/",
     scholar: "https://scholar.google.com/citations?user=dL6DWiQAAAAJ&hl=en",
     lab: "https://nairg.org/",
   },
@@ -48,42 +49,32 @@ export const profile = {
 
 /* ============================ ENGINEERING ============================ */
 
-export const engineeringIntro =
-  "I build fast, secure software and the models that run inside it — from Transformers on streaming sensor data to hardened web apps shipped end to end.";
-
-export const engineeringStats = [
-  { value: "8", label: "Publications in AI & signal processing" },
-  { value: "20/20", label: "M.Sc. thesis grade" },
-  { value: "Top 0.6%", label: "National M.Sc. entrance exam, 50k+ candidates" },
-  { value: "4", label: "Languages spoken" },
-];
-
 export type Tier = "core" | "strong" | "learning";
-export type Skill = { name: string; short: string; tier: Tier; group: string };
+export type Skill = { name: string; tier: Tier; group: string };
 
 export const engineeringSkills: Skill[] = [
-  { name: "Next.js", short: "Nx", tier: "strong", group: "Frontend" },
-  { name: "React", short: "Re", tier: "strong", group: "Frontend" },
-  { name: "TypeScript", short: "Ts", tier: "strong", group: "Frontend" },
-  { name: "Tailwind CSS", short: "Tw", tier: "core", group: "Frontend" },
-  { name: "Three.js", short: "3D", tier: "strong", group: "Frontend" },
-  { name: "Flutter", short: "Fl", tier: "strong", group: "Frontend" },
-  { name: "Python", short: "Py", tier: "core", group: "Backend" },
-  { name: "FastAPI", short: "Fa", tier: "core", group: "Backend" },
-  { name: "Flask", short: "Fk", tier: "strong", group: "Backend" },
-  { name: "Django", short: "Dj", tier: "strong", group: "Backend" },
-  { name: "PHP / Laravel", short: "Lv", tier: "strong", group: "Backend" },
-  { name: "Node / Express", short: "No", tier: "strong", group: "Backend" },
-  { name: "Go", short: "Go", tier: "learning", group: "Backend" },
-  { name: "MySQL", short: "Sq", tier: "strong", group: "Data & infra" },
-  { name: "MongoDB", short: "Mg", tier: "strong", group: "Data & infra" },
-  { name: "Linux", short: "Lx", tier: "core", group: "Data & infra" },
-  { name: "Git", short: "Gt", tier: "core", group: "Data & infra" },
-  { name: "Docker", short: "Dk", tier: "learning", group: "Data & infra" },
-  { name: "Kubernetes", short: "K8", tier: "learning", group: "Data & infra" },
+  { name: "Next.js", tier: "strong", group: "Frontend" },
+  { name: "React", tier: "strong", group: "Frontend" },
+  { name: "TypeScript", tier: "strong", group: "Frontend" },
+  { name: "Tailwind CSS", tier: "core", group: "Frontend" },
+  { name: "Three.js", tier: "strong", group: "Frontend" },
+  { name: "Flutter", tier: "strong", group: "Frontend" },
+  { name: "Python", tier: "core", group: "Backend" },
+  { name: "FastAPI", tier: "core", group: "Backend" },
+  { name: "Flask", tier: "strong", group: "Backend" },
+  { name: "Django", tier: "strong", group: "Backend" },
+  { name: "PHP / Laravel", tier: "strong", group: "Backend" },
+  { name: "Node / Express", tier: "strong", group: "Backend" },
+  { name: "Go", tier: "learning", group: "Backend" },
+  { name: "MySQL", tier: "strong", group: "Data & infra" },
+  { name: "MongoDB", tier: "strong", group: "Data & infra" },
+  { name: "Linux", tier: "core", group: "Data & infra" },
+  { name: "Git", tier: "core", group: "Data & infra" },
+  { name: "Docker", tier: "learning", group: "Data & infra" },
+  { name: "Kubernetes", tier: "learning", group: "Data & infra" },
   {
     name: "Kali toolchain",
-    short: "Ka",
+   
     tier: "learning",
     group: "Data & infra",
   },
@@ -92,6 +83,7 @@ export const engineeringSkills: Skill[] = [
 export const engineeringProjects: Project[] = [
   {
     id: "recon-console",
+    image: { src: "/images/recon-console.webp", width: 1880, height: 972 },
     title: "Recon Console",
     tagline: "Attack-surface recon that tells you what changed.",
     description:
@@ -106,8 +98,6 @@ export const engineeringProjects: Project[] = [
     category: "Web + Security",
     status: "Published",
     year: "2026",
-    art: "radar",
-    featured: true,
     demo: "/demos/recon-console/",
     github: "https://github.com/HosseinShahverdi/recon_dashboard",
   },
@@ -127,17 +117,13 @@ export const engineeringProjects: Project[] = [
     category: "Web + Security",
     status: "Building",
     year: "2026",
-    art: "radar",
-    featured: true,
-    demo: "#",
-    github: "#",
   },
   {
     id: "huci",
     title: "HUCI (Human Cipher)",
     tagline: "A mobile app, shipped to a real app store.",
     description:
-      "HUCI is a mobile app by ChanceFlip, published on Cafe Bazaar. Hossein led the app team that built and released it.",
+      "HUCI is a mobile app by ChanceFlip, published on Cafe Bazaar. I led the app team that built and released it.",
     highlights: [
       "Published on Cafe Bazaar",
       "Led the app team as App Team Lead",
@@ -147,11 +133,11 @@ export const engineeringProjects: Project[] = [
     category: "Mobile",
     status: "Shipped",
     year: "2026",
-    art: "grid",
     demo: "https://cafebazaar.ir/app/com.chanceflip.huci?l=en",
   },
   {
     id: "vaultline",
+    image: { src: "/images/vaultline.webp", width: 1440, height: 900 },
     title: "VaultLine",
     tagline: "Secrets that burn after reading.",
     description:
@@ -166,7 +152,6 @@ export const engineeringProjects: Project[] = [
     category: "Web + Security",
     status: "Published",
     year: "2026",
-    art: "hex",
     github: "https://github.com/HosseinShahverdi/VaultLine",
   },
   {
@@ -185,13 +170,11 @@ export const engineeringProjects: Project[] = [
     category: "AI + Security",
     status: "Concept",
     year: "2026",
-    art: "nodes",
-    github: "#",
   },
   {
     id: "kinetica",
     title: "Kinetica",
-    tagline: "My thesis model, shipped as a mobile SDK.",
+    tagline: "My activity-recognition Transformer as a mobile SDK.",
     description:
       "A Flutter plugin that runs a parameter-efficient Transformer on the phone's IMU stream and emits activity events in real time. No server, and no sensor data leaves the device.",
     highlights: [
@@ -204,9 +187,6 @@ export const engineeringProjects: Project[] = [
     category: "AI + Mobile",
     status: "Building",
     year: "2026",
-    art: "wave",
-    featured: true,
-    github: "#",
   },
   {
     id: "honeycomb",
@@ -224,8 +204,6 @@ export const engineeringProjects: Project[] = [
     category: "Security",
     status: "Concept",
     year: "2026",
-    art: "orbit",
-    github: "#",
   },
   {
     id: "forgeline",
@@ -243,9 +221,6 @@ export const engineeringProjects: Project[] = [
     category: "Web + Infra",
     status: "Building",
     year: "2026",
-    art: "grid",
-    featured: true,
-    github: "#",
   },
 ];
 
@@ -259,10 +234,28 @@ export type TimelineItem = {
 
 export const engineeringTimeline: TimelineItem[] = [
   {
+    period: "2026 – now",
+    title: "Full-stack developer and Claude Skills specialist",
+    org: "Mouneskhah Studio",
+    text: "I build websites and write Claude Skills for web and graphic design work.",
+  },
+  {
+    period: "2026 – now",
+    title: "Python and AI instructor",
+    org: "Farasoo Sepidar Technical and Vocational Complex",
+    text: "I teach Python and AI.",
+  },
+  {
+    period: "2025 – now",
+    title: "Python and AI instructor",
+    org: "Mehr Azin Private School",
+    text: "I teach Python and AI to school students.",
+  },
+  {
     period: "Now",
     title: "Building open-source AI and security tools",
     org: "Independent",
-    text: "Shipping PhantomScope, VaultLine and Forgeline in public while going deep on Docker, Kubernetes and the Kali toolchain.",
+    text: "Building PhantomScope, VaultLine and Forgeline while going deep on Docker, Kubernetes and the Kali toolchain.",
     tags: ["Docker", "Kubernetes", "Nmap", "Burp Suite"],
   },
   {
@@ -304,9 +297,59 @@ export const researchInterests = [
   "Medical imaging",
 ];
 
+/** Interests that need a sentence or two, shown under the list above. */
+export type Interest = { id: string; title: string; text: string };
+
+export const interestDetails: Interest[] = [
+  {
+    id: "trustworthy-generative-ai",
+    title: "Explainable and Trustworthy Generative AI in Medicine",
+    text: "I am interested in making medical language and vision-language models easier to verify. Topics include reports grounded in image evidence, interpretability of medical foundation models, counterfactual explanations, clinical agents that abstain when uncertain, and bias auditing.",
+  },
+];
+
+export type OngoingProject = {
+  id: string;
+  title: string;
+  collaborator: string;
+  summary: string;
+  /** One string per paragraph. */
+  description: string[];
+  keywords: string[];
+};
+
+export const ongoingProjects: OngoingProject[] = [
+  {
+    id: "reliable-uncertainty",
+    title: "Reliable Uncertainty for Medical Image Segmentation Across Hospitals",
+    collaborator: "Dr. Reza Shahbazian",
+    summary:
+      "Testing whether the uncertainty guarantees of medical segmentation models still hold at hospitals they were not trained on, and how to restore them.",
+    description: [
+      "A segmentation model trained at one hospital can lose accuracy on images from another, and its uncertainty estimates may stop being trustworthy too. This project asks whether the statistical guarantees of conformal prediction survive that shift, and what it takes to restore them.",
+      "We train models on a single hospital's data and test them on the others, using optic disc and cup segmentation across five public fundus datasets (REFUGE, Drishti-GS, ORIGA, BinRushed and Magrabia). The work combines domain generalization through data augmentation, uncertainty estimation, conformal risk control and visual explanations. We are now studying why guarantees fail at new hospitals and how to recover them with little or no new labelled data.",
+    ],
+    keywords: ["Domain generalization", "Conformal risk control", "Uncertainty quantification", "Medical image segmentation", "Explainable AI"],
+  },
+  {
+    id: "consistent-faults",
+    title: "Robust GNSS/IMU Fusion Under Consistent Faults",
+    collaborator: "Dr. Elham Ahmadi, University of Vaasa",
+    summary:
+      "Studying why robust GNSS/IMU fusion can miss satellite faults that agree with each other, and how to detect them.",
+    description: [
+      "In dense cities, blocked and reflected satellite signals can cause large positioning errors. Robust estimators reduce these errors by down-weighting satellites that disagree with the rest. This project asks what happens when faulty measurements agree with each other and therefore look healthy.",
+      "We build a tightly coupled GNSS/IMU factor graph on real urban driving data (UrbanNav, Hong Kong) and inject controlled faults, from single-satellite outliers to errors consistent with a false position. We use these tests to compare robust losses (Huber, Cauchy, Barron) and detectors based on inertial data. Next steps are online, per-epoch measurement weighting and the use of signal authentication as independent evidence of trust.",
+    ],
+    keywords: ["GNSS/IMU fusion", "Factor graph optimization", "Robust estimation", "Fault detection", "Resilient navigation"],
+  },
+];
+
 export const researchProjects: Project[] = [
   {
     id: "lite-transformer",
+    figure: "imu",
+    paper: "https://doi.org/10.54941/ahfe1005972",
     title: "Lightweight Transformer for HAR",
     tagline: "Activity recognition that fits on a phone.",
     description:
@@ -320,12 +363,10 @@ export const researchProjects: Project[] = [
     category: "Thesis",
     status: "Published",
     year: "2023 – 2025",
-    art: "wave",
-    featured: true,
-    paper: "#",
   },
   {
     id: "csi-har",
+    figure: "csi",
     title: "Seeing motion in Wi-Fi",
     tagline: "Edge detection on channel state information.",
     description:
@@ -339,29 +380,30 @@ export const researchProjects: Project[] = [
     category: "Signal processing",
     status: "Published",
     year: "2020 – 2023",
-    art: "radar",
     paper: "https://doi.org/10.3390/info14070404",
   },
   {
     id: "dual-cyclegan",
+    github: "https://github.com/HosseinShahverdi/3D-Dual-CycleGAN",
+    figure: "cycle",
+    paper: "https://doi.org/10.1186/s43055-024-01287-y",
     title: "3D Dual-CycleGAN",
     tagline: "Synthesising MRI contrasts that were never acquired.",
     description:
-      "Co-developed a 3D Dual-CycleGAN for cross-contrast MRI synthesis, trained on multi-GPU PyTorch. Published in the Egyptian Journal of Radiology and Nuclear Medicine.",
+      "Co-developed a Dual-CycleGAN that predicts one MRI contrast from another. Published in the Egyptian Journal of Radiology and Nuclear Medicine.",
     highlights: [
-      "Volumetric (3D) image-to-image translation",
+      "Image-to-image translation between MRI contrasts",
       "Cycle consistency in both directions",
-      "Multi-GPU training pipeline",
     ],
-    tags: ["GANs", "3D CNN", "PyTorch", "MRI"],
+    tags: ["GANs", "TensorFlow", "MRI"],
     category: "Medical imaging",
     status: "Published",
     year: "2023 – 2024",
-    art: "orbit",
-    paper: "#",
   },
   {
     id: "uphair",
+    figure: "report",
+    paper: "https://doi.org/10.64898/2026.05.01.26349658",
     title: "UPhAIR",
     tagline: "AI explanations a clinician can read.",
     description:
@@ -375,59 +417,6 @@ export const researchProjects: Project[] = [
     category: "Explainable AI",
     status: "Preprint",
     year: "2025 – 2026",
-    art: "nodes",
-    featured: true,
-    paper: "#",
-  },
-];
-
-export type Experiment = {
-  id: string;
-  name: string;
-  question: string;
-  approach: string;
-  stack: string[];
-  status: Status;
-};
-
-export const experiments: Experiment[] = [
-  {
-    id: "packetlens",
-    name: "PacketLens",
-    question:
-      "Can a time-series Transformer spot intrusions in raw network flows?",
-    approach:
-      "Treat flows as multivariate sequences, reuse the lightweight HAR Transformer, and benchmark on CIC-IDS2017 and UNSW-NB15 against tree-based baselines.",
-    stack: ["PyTorch", "Scapy", "Wireshark"],
-    status: "Planned",
-  },
-  {
-    id: "mirage",
-    name: "Mirage",
-    question:
-      "How easily can sensor-based activity models be fooled, and defended?",
-    approach:
-      "Craft physically plausible adversarial perturbations on IMU streams (FGSM, PGD), then test adversarial training and input purification.",
-    stack: ["PyTorch", "Adversarial ML"],
-    status: "Planned",
-  },
-  {
-    id: "featherweight",
-    name: "Featherweight",
-    question: "How small can a HAR Transformer get before accuracy breaks?",
-    approach:
-      "Distillation, structured pruning and int8 quantisation, measured as accuracy against real on-phone latency.",
-    stack: ["PyTorch", "TFLite", "ONNX"],
-    status: "Building",
-  },
-  {
-    id: "wavesense",
-    name: "WaveSense",
-    question: "Room-level presence sensing with a five-dollar Wi-Fi chip?",
-    approach:
-      "ESP32 CSI capture, edge-detection features and a tiny CNN, streamed to a live browser dashboard.",
-    stack: ["ESP32", "CNN", "WebSockets"],
-    status: "Concept",
   },
 ];
 
@@ -449,6 +438,7 @@ export const publications: Publication[] = [
       "Gorji, A., Shahverdi, H., Saberi, A., Gheiji, B., Farahani, S., Azemi, G., & Di Ieva, A.",
     venue: "medRxiv",
     type: "Preprint",
+    url: "https://doi.org/10.64898/2026.05.01.26349658",
   },
   {
     year: 2025,
@@ -457,6 +447,7 @@ export const publications: Publication[] = [
     authors: "Shahverdi, H. & Ghorashi, S. A.",
     venue: "IHIET-FS 2025, University of East London",
     type: "Conference",
+    url: "https://doi.org/10.54941/ahfe1005972",
   },
   {
     year: 2024,
@@ -466,6 +457,7 @@ export const publications: Publication[] = [
       "Mahboubisarighieh, A., Shahverdi, H., Jafarpoor Nesheli, S., Alipoor Kermani, M., Niknam, M., Torkashvand, M., & Rezaeijo, S. M.",
     venue: "Egyptian Journal of Radiology and Nuclear Medicine, 55(1)",
     type: "Journal",
+    url: "https://doi.org/10.1186/s43055-024-01287-y",
   },
   {
     year: 2024,
@@ -474,6 +466,7 @@ export const publications: Publication[] = [
       "Shahverdi, H., Fard Moshiri, P., Nabati, M., Asvadi, R., & Ghorashi, S. A.",
     venue: "ABC 2022, CRC Press / Taylor & Francis",
     type: "Conference",
+    url: "https://doi.org/10.1201/9781032636054-5",
   },
   {
     year: 2023,
@@ -503,6 +496,7 @@ export const publications: Publication[] = [
       "Rezaeijo, S. M., Mahboubisarighieh, A., Jafarpoor Nesheli, S., Shahverdi, H., Hosseinzadeh, M., Hacihaliloglu, I., Rahmim, A., & Salmanpour, M. R.",
     venue: "Journal of Nuclear Medicine, 64(S1)",
     type: "Abstract",
+    url: "https://jnm.snmjournals.org/content/64/supplement_1/P1585",
   },
   {
     year: 2023,
@@ -556,42 +550,18 @@ export const aiSkills: {
   },
 ];
 
-export const researchTimeline: TimelineItem[] = [
+export const education: TimelineItem[] = [
   {
-    period: "2026",
-    title: "UPhAIR preprint, and PhD applications",
-    org: "medRxiv",
-    text: "Explainable AI for glioma IDH prediction. Now applying to PhD programmes in efficient and trustworthy AI.",
-  },
-  {
-    period: "2025",
-    title: "Thesis presented in London",
-    org: "IHIET-FS 2025, University of East London",
-    text: "The lightweight HAR Transformer, presented at an international conference.",
-  },
-  {
-    period: "2024",
-    title: "3D Dual-CycleGAN published",
-    org: "Egyptian J. Radiology and Nuclear Medicine",
-    text: "Cross-contrast MRI synthesis with volumetric cycle-consistent GANs.",
-  },
-  {
-    period: "2023",
-    title: "M.Sc. completed, thesis graded 20/20",
+    period: "2020 – 2023",
+    title: "M.Sc. in Telecommunications Engineering",
     org: "Shahid Beheshti University",
-    text: "Two journal papers on Wi-Fi CSI sensing, a JNM abstract on PET/CT translation, and a research internship working with EEG.",
-  },
-  {
-    period: "2020",
-    title: "Ranked 312 of 50,000+ nationwide",
-    org: "Iranian M.Sc. entrance exam",
-    text: "Joined the M.Sc. in Telecommunications Engineering and the NAIRG lab; later ranked 3rd in GPA in the cohort.",
+    text: "Thesis graded 20/20, third-highest GPA in the cohort. Admitted after ranking 312 of more than 50,000 in the national entrance exam.",
   },
   {
     period: "2014 – 2019",
     title: "B.Sc. in Electrical Engineering",
     org: "Sahand University of Technology",
-    text: "Top 4% of 500,000+ in the entrance exam. Capstone on object tracking with particle filters; TA for DSP and networks.",
+    text: "Final project on object tracking with particle filters. Top 4% of more than 500,000 in the national entrance exam.",
   },
 ];
 

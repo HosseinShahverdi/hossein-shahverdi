@@ -8,7 +8,7 @@ export default function Redirect({ to }: { to: string }) {
     window.location.replace(to);
   }, [to]);
   return (
-    <p className="grid min-h-screen place-items-center text-zinc-400">
+    <p className="grid min-h-screen place-items-center text-muted">
       <a href={to} className="underline">
         Continue
       </a>
