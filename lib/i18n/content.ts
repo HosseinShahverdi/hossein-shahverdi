@@ -56,9 +56,9 @@ const PROJECTS_DE: Record<string, ProjectDe> = {
     highlights: ["Kubernetes Jobs steuern torchrun", "Live-Loss- und GPU-Metriken über WebSockets", "Checkpoint-bewusste Neustarts", "Next.js-Dashboard mit rollenbasiertem Zugriff"],
   },
   "lite-transformer": {
-    category: "Abschlussarbeit",
+    category: "Aktivitätserkennung",
     tagline: "Aktivitätserkennung, die auf ein Handy passt.",
-    description: "Ein parametereffizienter Transformer für Inferenz auf dem Gerät mit gestreamten Smartphone-IMU-Daten, verglichen mit CNN- und LSTM-Baselines auf öffentlichen und selbst erhobenen Datensätzen. Masterarbeit mit 20/20, vorgestellt auf der IHIET-FS 2025 in London.",
+    description: "Ein parametereffizienter Transformer für Inferenz auf dem Gerät mit gestreamten Smartphone-IMU-Daten, verglichen mit CNN- und LSTM-Baselines auf öffentlichen und selbst erhobenen Datensätzen. Vorgestellt auf der IHIET-FS 2025 in London.",
     highlights: ["Für Streaming-Inferenz auf dem Gerät entworfen", "Gegen CNN- und LSTM-Baselines getestet", "Auf öffentlichen und eigenen Datensätzen evaluiert"],
   },
   "csi-har": {
@@ -88,14 +88,14 @@ const ENG_TIMELINE_DE: TimeDe[] = [
   { period: "2026 – heute", title: "Dozent für Python und KI", org: "Farasoo Sepidar, Zentrum für technische und berufliche Bildung", text: "Ich unterrichte Python und KI." },
   { period: "2025 – heute", title: "Lehrer für Python und KI", org: "Privatschule Mehr Azin", text: "Ich unterrichte Schülerinnen und Schüler in Python und KI." },
   { period: "Jetzt", title: "Open-Source-Werkzeuge für KI und Sicherheit", org: "Selbstständig", text: "PhantomScope, VaultLine und Forgeline entstehen öffentlich, während ich mich in Docker, Kubernetes und die Kali-Toolchain vertiefe." },
-  { period: "2023 – 2024", title: "Forschungspraktikum", org: "Labor für biomedizinische und neurowissenschaftliche Forschung", text: "Wartung und Kalibrierung von CT- und MRT-Geräten sowie Aufbau von EEG-Erfassungs- und Analysepipelines zur Alzheimer-Diagnostik." },
+  { period: "2023 – 2024", title: "Forschungspraktikum", org: "Labor für biomedizinische und neurowissenschaftliche Forschung", text: "Erhebung von EEG- und fMRT-Daten für Studien zu Motorik und Kontrolle." },
   { period: "2020 – 2023", title: "Wissenschaftlicher Mitarbeiter", org: "NAIRG Lab, Shahid-Beheshti-Universität", text: "Entwurf eines leichtgewichtigen Transformers zur Aktivitätserkennung auf dem Gerät und Aufbau von WLAN-CSI-Vorverarbeitung. Daraus entstanden vier Veröffentlichungen." },
   { period: "2020 – heute", title: "Sprachlehrer für Englisch und Deutsch", org: "Privatunterricht", text: "Sechs Jahre lang schwierige Dinge klar erklärt, Schüler für Schüler." },
   { period: "2018 – 2022", title: "Tutor und Lehrassistent", org: "Sahand-Technische-Universität, Shahid-Beheshti-Universität", text: "Digitale Signalverarbeitung, Telekommunikationsnetze, Rechnernetze und konvexe Optimierung." },
 ];
 
 const EDUCATION_DE: TimeDe[] = [
-  { title: "M.Sc. Telekommunikationstechnik", org: "Shahid-Beheshti-Universität", text: "Abschlussarbeit mit 20/20 bewertet, drittbester Notenschnitt des Jahrgangs. Zulassung nach Platz 312 von über 50.000 in der landesweiten Aufnahmeprüfung." },
+  { title: "M.Sc. Telekommunikationstechnik", org: "Shahid-Beheshti-Universität", text: "Abschlussarbeit zur Erkennung von Aktivitäten aus Bewegungssensoren von Smartphones, mit gestapeltem Denoising-Autoencoder und SHAP-Merkmalsauswahl, bewertet mit 20/20. Drittbester Notenschnitt des Jahrgangs. Zulassung nach Platz 312 von über 50.000 in der landesweiten Aufnahmeprüfung." },
   { title: "B.Sc. Elektrotechnik", org: "Sahand-Technische-Universität", text: "Abschlussprojekt zur Objektverfolgung mit Partikelfiltern. Top 4 % von über 500.000 in der landesweiten Aufnahmeprüfung." },
 ];
 
